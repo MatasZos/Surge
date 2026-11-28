@@ -35,20 +35,17 @@ export class GameUI {
 
         // Create the wave display
         this.waveText = scene.add.text(
-            scene.scale.width - 235,
-            scene.scale.height - 65,
+            scene.scale.width / 2 - 65,
+            scene.scale.height - 25,
             `WAVE ${waveManager.getWave()}/${waveManager.getMaxWaves()}`,
             {
-                fontSize: "21px",
+                fontSize: "16px",
                 color: "#00ccff",
-                fontStyle: "bold",
-                padding: {x: 12, y: 8},
-                stroke: "#000000",
-                strokeThickness: 1
+                fontStyle: "bold"
             }
         );
 
-        this.waveText.setOrigin(0, 1);
+        this.waveText.setOrigin(0.5);
         this.waveText.setDepth(22);
     }
 

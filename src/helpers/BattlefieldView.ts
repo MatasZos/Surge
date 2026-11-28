@@ -35,25 +35,21 @@ private progressBar!: Phaser.GameObjects.Rectangle;
 
 //position the wave progress bar under the wave text
 createWaveProgressBar(): void {
-    const x = this.scene.scale.width - 125;
-    const y = this.scene.scale.height - 35;
+    const x = this.scene.scale.width / 2;
+    const y = this.scene.scale.height - 25;
 
-    //shadow behind the wave container
-    const shadow = this.scene.add.rectangle(x + 4, y - 24, 230, 85, 0x000000, 0.4);
-    shadow.setDepth(18);
-
-    //dark container for wave text and progress bar
-    const panel = this.scene.add.rectangle(x, y - 28, 230, 85, 0x101e30, 0.96);
-    panel.setStrokeStyle(2, 0x00ccff, 0.65);
+   //background panel
+    const panel = this.scene.add.rectangle(x, y, 540, 38, 0x101e30, 0.96);
+    panel.setStrokeStyle(1, 0x00ccff, 0.65);
     panel.setDepth(19);
 
     //progress bar background
-    const background = this.scene.add.rectangle(x, y, 200, 18, 0x263d50);
+    const background = this.scene.add.rectangle(x + 165, y, 180, 12, 0x263d50);
     background.setStrokeStyle(1, 0x4a7085); 
     background.setDepth(20);
 
     //progress bar fill
-    this.progressBar = this.scene.add.rectangle(x - 100, y, 200, 18, 0x00ccff);
+    this.progressBar = this.scene.add.rectangle(x + 75, y, 180, 12, 0x00ccff);
 
     this.progressBar.setOrigin(0, 0.5);
     this.progressBar.setScale(0, 1);
@@ -66,28 +62,20 @@ updateWaveProgressBar(progress: number): void {
 }
 
 createLevelIndicator(level: number): void {
-    const right = this.scene.scale.width - 25;
-    const bottom = this.scene.scale.height - 125;
-
-    //dark background with green outline
-    const levelBox = this.scene.add.rectangle(right - 65, bottom - 18, 130, 38, 0x101e30, 0.96);
-    levelBox.setStrokeStyle(1, 0x00ff99, 0.65);
-    levelBox.setDepth(19);
+    const x = this.scene.scale.width / 2;
+    const y = this.scene.scale.height - 25;
 
     //level text
-    this.levelText = this.scene.add.text(right - 10, bottom - 18, "LEVEL " + level,
+    this.levelText = this.scene.add.text(x - 210, y, "LEVEL " + level,
         {
-            fontSize: "22px",
+            fontSize: "16px",
             fontStyle: "bold",
-            color: "#00ff99",
-            padding: { x: 12, y: 8 },
-            stroke: "#000000",
-            strokeThickness: 1
+            color: "#00ff99"
         }
     );
 
-    this.levelText.setOrigin(1, 0.5);
-    this.levelText.setDepth(20);
+    this.levelText.setOrigin(0.5);
+    this.levelText.setDepth(22);
 }
 
 updateLevelIndicator(level: number): void {

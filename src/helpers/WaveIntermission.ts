@@ -26,15 +26,15 @@ export class WaveIntermission {
     ) {
         // Create the early-start button
         this.earlyWaveButton = scene.add.text(
-            scene.scale.width / 2,
-            scene.scale.height - 65,
+            scene.scale.width / 2 + 440,
+            scene.scale.height - 25,
             `START NEXT WAVE (+${SETTINGS.waves.earlyWaveBonusEnergy} ENERGY)`,
             {
-                fontSize: "20px",
+                fontSize: "14px",
                 color: "#ffffff",
                 backgroundColor: "#244b73",
                 fontStyle: "bold",
-                padding: { x: 18, y: 10 },
+                padding: { x: 8, y: 6 },
             },
         );
 
