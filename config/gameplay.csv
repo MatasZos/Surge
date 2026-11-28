@@ -160,13 +160,13 @@ defenders.scrapper.upgrade_energy_multiplier,1
 defenders.scrapper.upgrade_health_multiplier,1
 defenders.scrapper.recovery_ms,42000
 defenders.scrapper.upgrade_level3_cost,225
-energy.starting_energy,100
+energy.starting_energy,200
 energy.generator_pickup_value,50
 energy.generator_first_production_ms,7000
-energy.generator_production_interval_ms,36000
+energy.generator_production_interval_ms,15000
 energy.pickup_lifetime_ms,15000
 energy.enemy_drop_chance,0.25
-energy.enemy_drop_value,15
+energy.enemy_drop_value,25
 energy.passive_energy_value,15
 energy.passive_energy_interval_ms,20000
 energy.sell_refund_multiplier,0.5
