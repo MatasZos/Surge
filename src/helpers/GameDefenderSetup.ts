@@ -90,6 +90,13 @@ export function setupGameDefenders(
             !defenderMovement.hasSelection() ||
             !energyManager.canAfford(SETTINGS.energy.moveCost)) {
 
+            //show warning if the player cannot afford to move
+            if (selected === "move" &&
+                defenderMovement.hasSelection() &&
+                !energyManager.canAfford(SETTINGS.energy.moveCost)) {
+                showNotification("NOT ENOUGH ENERGY");
+            }
+
             setSelectedDefender(null);
             defenderMovement.cancel();
             upgradeMenu.close();
