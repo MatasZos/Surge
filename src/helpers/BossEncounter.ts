@@ -133,7 +133,7 @@ export class BossEncounter {
             return false;
         }
 
-        return !this.bossEnemy.active;
+        return this.bossEnemy.deathFinished;
     }
 
     // Spawn the enemies for a new shield phase

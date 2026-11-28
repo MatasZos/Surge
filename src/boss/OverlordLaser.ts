@@ -64,6 +64,7 @@ export class OverlordLaser {
 
         this.targetRow = Phaser.Math.Between(0, GRID_ROWS - 1);
         this.chargeTimer = this.boss.phases.phase === 4 ? SETTINGS.enemies.boss.overdriveLaserChargeMs : SETTINGS.enemies.boss.laserChargeMs;
+        this.boss.beginLaserCharge(this.chargeTimer);
 
         const y = getRowCenterY(this.targetRow);
 
@@ -81,6 +82,7 @@ export class OverlordLaser {
 
     private fire(): void {
         this.charging = false;
+        this.boss.finishLaserCharge();
         
         // Laser firing sound
         SoundManager.play(this.scene, "sfx_boss_laser_fire");
@@ -91,15 +93,10 @@ export class OverlordLaser {
         const damage = this.boss.phases.phase === 4 ? SETTINGS.enemies.boss.overdriveLaserDamage : SETTINGS.enemies.boss.laserDamage;
         const y = getRowCenterY(this.targetRow);
 
-        const laser = this.scene.add.rectangle(
-            GRID_X + GRID_COLS * CELL_WIDTH / 2,
-            y,
-            GRID_COLS * CELL_WIDTH,
-            12,
-            0xff0000
-        );
-
-        laser.setDepth(21);
+        const laneWidth = GRID_COLS * CELL_WIDTH;
+        const laser = this.scene.add.sprite(GRID_X + laneWidth / 2, y, "overlord-beam", 9)
+            .setOrigin(0.45, 0.33).setDisplaySize(laneWidth * 300 / 270, 75)
+            .setFlipX(true).setDepth(21).play("overlord-laser-beam");
 
         for (const defender of [...this.defenders]) {
             if (!defender.active) continue;

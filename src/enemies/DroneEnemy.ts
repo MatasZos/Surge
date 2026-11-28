@@ -17,6 +17,17 @@ export class DroneEnemy extends Enemy {
         );
 
         this.setDisplaySize(60, 60);
+        this.setTint(0xb3afbc);
+
+        if (!scene.anims.exists("enemy-drone-flight")) {
+            scene.anims.create({
+                key: "enemy-drone-flight",
+                frames: scene.anims.generateFrameNumbers("drone", { start: 0, end: 3 }),
+                frameRate: 9,
+                repeat: -1,
+            });
+        }
+        this.play("enemy-drone-flight");
 
         // Play engine sound while drone is flying
         this.hasEngineSound = SoundManager.acquireLoop(scene, "sfx_drone_engine");

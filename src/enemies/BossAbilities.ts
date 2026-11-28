@@ -6,7 +6,7 @@ import { GRID_ROWS } from "../constants.ts";
 import { Defender } from "../defenders/Defender.ts";
 import { Grid } from "../grid/Grid.ts";
 import { getRowCenterY } from "../grid/GridPosition.ts";
-import { OverlordLaser } from "../boss/OverlordLaser.ts";;
+import { OverlordLaser } from "../boss/OverlordLaser.ts";
 import { SoundManager } from "../helpers/SoundManager.ts";
 
 export class BossAbilities {
@@ -40,6 +40,7 @@ export class BossAbilities {
 
         if (this.empTimer >= SETTINGS.enemies.boss.empCooldownMs) {
             this.empTimer = 0;
+            this.boss.playEMP();
             this.onEMP(SETTINGS.enemies.boss.empDurationMs);
         }
     }
@@ -48,6 +49,7 @@ export class BossAbilities {
         
         // Play Overlord cannon sound
         SoundManager.play(this.scene, "sfx_boss_cannon");
+        this.boss.playShot();
 
         const row = this.attackLane % GRID_ROWS;
         this.attackLane++;
@@ -61,6 +63,7 @@ export class BossAbilities {
         );
 
         projectile.damage = this.getAttackDamage();
+        projectile.useOverlordArm();
     }
 
     private getAttackInterval(): number {

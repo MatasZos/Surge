@@ -3,17 +3,83 @@ import { SETTINGS } from "../config/settings.ts";
 import { Enemy } from "./Enemy.ts";
 import { OverlordPhases } from "../boss/OverlordPhases.ts";
 import { SoundManager } from "../helpers/SoundManager.ts";
+import { createOverlordAnimations } from "../boss/OverlordArt.ts";
 
 
 export class BossEnemy extends Enemy {
-    
-     readonly phases = new OverlordPhases();
+    readonly phases = new OverlordPhases();
     isOverdrive = false;
+    deathFinished = false;
+    readonly visual: Phaser.GameObjects.Sprite;
+    private laserCharging = false;
 
     constructor(scene: Phaser.Scene, x: number, y: number) {
         const settings = SETTINGS.enemies.boss;
         super(scene, x, y, "overlord", settings.health, settings.speed, settings.damage);
         this.setDisplaySize(300, 300);
+        this.setVisible(false);
+
+        createOverlordAnimations(scene);
+        this.visual = scene.add.sprite(x - 15, y, "overlord-golem", 0)
+            .setOrigin(0.5, 0.46).setScale(3).setFlipX(true).setDepth(5);
+        this.visual.on("animationcomplete", () => this.finishAnimation());
+        this.playRestingPose();
+    }
+
+    protected override getHealthBarOffset(): number {
+        return 92;
+    }
+
+    playShot(): void {
+        if (this.laserCharging || this.phases.shieldActive) return;
+        this.visual.play("overlord-shot");
+    }
+
+    playEMP(): void {
+        if (this.laserCharging || this.phases.shieldActive) return;
+        this.visual.play("overlord-glow");
+    }
+
+    beginLaserCharge(durationMs: number): void {
+        this.laserCharging = true;
+        const frameRate = 7000 / Math.max(1, durationMs);
+        this.visual.play({ key: "overlord-laser-charge", frameRate });
+    }
+
+    finishLaserCharge(): void {
+        this.laserCharging = false;
+        if (this.active) this.playRestingPose();
+    }
+
+    private playRestingPose(): void {
+        if (this.phases.shieldActive) {
+            // Hold the final frame of the pack's blocking animation.
+            this.visual.anims.stop();
+            this.visual.setFrame(37);
+        } else if (this.isOverdrive) {
+            this.visual.play({ key: "overlord-glow", repeat: -1 });
+        } else {
+            this.visual.play("overlord-idle");
+        }
+    }
+
+    private finishAnimation(): void {
+        if (!this.active) {
+            this.deathFinished = true;
+            this.destroy();
+        } else if (!this.laserCharging) {
+            this.playRestingPose();
+        }
+    }
+
+    protected override playDeathEffect(): void {
+        SoundManager.play(this.scene, "sfx_boss_death");
+        this.visual.clearTint().setAlpha(1).play("overlord-defeat");
+    }
+
+    override destroy(fromScene?: boolean): void {
+        this.visual?.destroy();
+        super.destroy(fromScene);
     }
 
 
@@ -22,15 +88,13 @@ export class BossEnemy extends Enemy {
         // Stationary boss.
     }
 
-     override takeDamage(amount: number): void {
-    if (!this.active || amount <= 0) return;
+    override takeDamage(amount: number): void {
+        if (!this.active || amount <= 0) return;
 
-    // Shield blocks damage
-    if (this.phases.shieldActive) {
-        SoundManager.play(this.scene, "sfx_boss_shield_hit");
-
-        return;
-    }
+        if (this.phases.shieldActive) {
+            SoundManager.play(this.scene, "sfx_boss_shield_hit");
+            return;
+        }
 
         const threshold = SETTINGS.enemies.boss.health * (1 - this.phases.phase * SETTINGS.enemies.boss.shieldHealthStep);
 
@@ -39,17 +103,11 @@ export class BossEnemy extends Enemy {
             : amount;
 
         if (damage > 0) {
-            const wasAlive = this.active;
-
             super.takeDamage(damage);
-
-            // Play boss death sound only once
-            if (wasAlive && !this.active) {
-                SoundManager.play(this.scene, "sfx_boss_death");
         }
-    }
 
         if (this.active && this.phases.update(this.health, SETTINGS.enemies.boss.health)) {
+            if (!this.laserCharging) this.visual.play("overlord-shield-cast");
             this.scene.events.emit("boss-shield-activated", this.phases.phase);
         }
 
@@ -57,15 +115,10 @@ export class BossEnemy extends Enemy {
     }
 
     completeShield(): void {
-
-    // Shield breaking
-    SoundManager.play(this.scene, "sfx_boss_shield_break");
-
-    this.phases.completeShield();
-
-    // New boss phase
-    SoundManager.play(this.scene, "sfx_boss_phase_change");
-
-    this.isOverdrive = this.phases.phase >= 3;
+        SoundManager.play(this.scene, "sfx_boss_shield_break");
+        this.phases.completeShield();
+        SoundManager.play(this.scene, "sfx_boss_phase_change");
+        this.isOverdrive = this.phases.phase >= 3;
+        if (!this.laserCharging) this.playRestingPose();
     }
 }

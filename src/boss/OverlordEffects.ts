@@ -30,7 +30,7 @@ export class OverlordEffects {
             shieldActive !== this.previousShield
         ) {
             this.scene.tweens.add({
-                targets: this.boss,
+                targets: this.boss.visual,
                 alpha: 0.4,
                 duration: 150,
                 yoyo: true,
@@ -42,20 +42,20 @@ export class OverlordEffects {
         }
 
         if (shieldActive) {
-            this.boss.setTint(0x66ccff);
+            this.boss.visual.setTint(0x9adeff);
         } else {
             switch (phase) {
                 case 2:
-                    this.boss.setTint(0xffcc66);
+                    this.boss.visual.setTint(0xffe1a8);
                     break;
                 case 3:
-                    this.boss.setTint(0xff8844);
+                    this.boss.visual.setTint(0xffb97f);
                     break;
                 case 4:
-                    this.boss.setTint(0xff3333);
+                    this.boss.visual.setTint(0xff9696);
                     break;
                 default:
-                    this.boss.clearTint();
+                    this.boss.visual.clearTint();
             }
         }
 
@@ -65,11 +65,11 @@ export class OverlordEffects {
             this.shield.lineStyle(5, 0x00ccff, 0.9);
 
             this.shield.strokeRoundedRect(
-                this.boss.x - this.boss.displayWidth / 2 - 10,
-                this.boss.y - this.boss.displayHeight / 2 - 10,
-                this.boss.displayWidth + 20,
-                this.boss.displayHeight + 20,
-                20
+                this.boss.visual.x - 80,
+                this.boss.visual.y - 78,
+                160,
+                156,
+                16,
             );
         }
     }

@@ -79,7 +79,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         const width = 62;
         const height = 9;
         const x = this.x - width / 2;
-        const y = this.y - this.displayHeight / 2 - 14;
+        const y = this.y - this.getHealthBarOffset();
 
         const targetPercent = Phaser.Math.Clamp(this.health / this.maxHealth, 0, 1);
             //smoothly animate health changes
@@ -110,6 +110,10 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         //subtle border
         this.healthBar.lineStyle(1, 0x7896b8, 0.8);
         this.healthBar.strokeRoundedRect(x, y, width, height, 4);
+    }
+
+    protected getHealthBarOffset(): number {
+        return this.displayHeight / 2 + 14;
     }
 
     protected preUpdate(time: number, delta: number): void {

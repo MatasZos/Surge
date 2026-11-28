@@ -13,6 +13,17 @@ export class HijackerEnemy extends Enemy {
     constructor(scene: Phaser.Scene, x: number, y: number, health = SETTINGS.enemies.hijacker.health) {
         // Hijackers do not walk horizontally or deal melee damage.
         super(scene, x, y, "hijacker", health, 0, 0);
+        this.setTint(0xbda7ad);
+
+        if (!scene.anims.exists("enemy-hijacker-hover")) {
+            scene.anims.create({
+                key: "enemy-hijacker-hover",
+                frames: scene.anims.generateFrameNumbers("hijacker", { start: 0, end: 3 }),
+                frameRate: 12,
+                repeat: -1,
+            });
+        }
+        this.play("enemy-hijacker-hover");
     }
 
     // Start descending towards the selected defender
@@ -41,6 +52,7 @@ export class HijackerEnemy extends Enemy {
             if (this.y >= this.targetY) {
                 this.phase = "grabbing";
                 this.grabElapsedMs = 0;
+                this.setTint(0xffc2ad);
             }
 
         } else if (this.phase === "grabbing") {
@@ -76,6 +88,7 @@ export class HijackerEnemy extends Enemy {
         if (!this.active || this.phase !== "awaitingRemoval") return;
 
         this.phase = "ascending";
+        this.setTint(0xbda7ad);
     }
 
     // Escape if the target disappears before stealing
@@ -83,5 +96,6 @@ export class HijackerEnemy extends Enemy {
         if (!this.active || this.phase === "ascending" || this.phase === "escaped") return;
 
         this.phase = "ascending";
+        this.setTint(0xbda7ad);
     }
 }

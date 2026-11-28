@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { loadOverlordArt } from "../boss/OverlordArt.ts";
 
 export function loadEnemyAssets(scene: Phaser.Scene): void {
     // Melee enemy
@@ -22,7 +23,14 @@ export function loadEnemyAssets(scene: Phaser.Scene): void {
     scene.load.spritesheet("crusher-hurt-sheet", "assets/enemies/crusher/Hurt.png", crusherFrames);
     scene.load.spritesheet("crusher-dead-sheet", "assets/enemies/crusher/Dead.png", crusherFrames);
 
+    //OVERLORD + ART FOR EACH ATTACK TYPE
     scene.load.image("overlord", "assets/enemies/overlord.png");
-    scene.load.image("drone", "assets/enemies/drone.png");
-    scene.load.image("hijacker", "assets/enemies/hijacker.png");
+    loadOverlordArt(scene);
+
+
+    //DRONE
+    scene.load.spritesheet("drone", "assets/enemies/flying/drone-flight.png", {frameWidth: 48,frameHeight: 48,});
+
+    //HIJACKER
+    scene.load.spritesheet("hijacker", "assets/enemies/flying/hijacker-hover.png", {frameWidth: 96,frameHeight: 96,});
 }
