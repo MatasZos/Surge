@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT } from "../constants.ts";
 import { SoundManager } from "../helpers/SoundManager.ts";
+import { addMenuWeather, loadMenuWeather } from "../helpers/MenuWeather.ts";
 
 export class MainMenu extends Phaser.Scene {
 
@@ -9,9 +10,10 @@ export class MainMenu extends Phaser.Scene {
     }
 
      preload() {
+        loadMenuWeather(this);
         this.load.image(
             "menuBackground",
-            "./assets/mainmenu/menu-background.png"
+            "./assets/mainmenu/wasteland-city.png"
         );
 
         this.load.image("menuPanel","./assets/mainmenu/menu-panel.png")
@@ -30,8 +32,10 @@ export class MainMenu extends Phaser.Scene {
             "menuBackground"
         );
 
-        background.setDisplaySize(GAME_WIDTH, GAME_HEIGHT);
+        const scale = Math.max(GAME_WIDTH / background.width, GAME_HEIGHT / background.height);
+        background.setScale(scale);
         background.setDepth(-10);       
+        addMenuWeather(this);
 
         this.add.rectangle(
             GAME_WIDTH / 2,
