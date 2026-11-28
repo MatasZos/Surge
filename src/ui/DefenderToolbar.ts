@@ -59,7 +59,7 @@ export class DefenderToolbar {
 
         // Small metallic rivets at each corner.
         for (const x of [panelLeft - 3, panelLeft + panelWidth + 3]) {
-            for (const y of [7, 117]) {
+            for (const y of [27, 97]) {
                 this.scene.add.circle(x, y, 3, 0x9aa7b6)
                     .setStrokeStyle(1, 0x0b1725).setDepth(11);
             }
@@ -71,30 +71,27 @@ export class DefenderToolbar {
             this.addButton(startX + index * spacing, cardY, DEFENDER_DETAILS[type].name, type);
         }
 
-        // Recall has its own metal frame, separated from the defender cards.
-        const recallX = startX + TYPES.length * spacing + 20;
-        this.scene.add.rectangle(recallX, cardY, 116, 122, 0x101b2a)
+        //recall has its own metal frame, separated from the defender cards.
+        const recallX = startX + TYPES.length * spacing;
+        this.scene.add.rectangle(recallX, cardY, 76, 82, 0x101b2a)
             .setStrokeStyle(3, 0x647589).setDepth(9);
-        this.scene.add.rectangle(recallX, cardY, 106, 112, 0x243348, 0.98)
+        this.scene.add.rectangle(recallX, cardY, 66, 72, 0x243348, 0.98)
             .setStrokeStyle(1, 0x0c131e).setDepth(10);
-        for (const x of [recallX - 55, recallX + 55]) {
-            for (const y of [7, 117]) {
+        for (const x of [recallX - 35, recallX + 35]) {
+            for (const y of [27, 97]) {
                 this.scene.add.circle(x, y, 3, 0x9aa7b6)
                     .setStrokeStyle(1, 0x0b1725).setDepth(11);
             }
         }
         const recallBackground = this.scene.add.rectangle(
-             recallX, cardY, 102, 106, this.normalColor
+             recallX, cardY, 62, 66, this.normalColor
         ).setStrokeStyle(1, 0x72839a)
             .setDepth(11).setInteractive({ useHandCursor: true });
         this.buttons.push(recallBackground);
 
-        const recallIcon = this.scene.add.image(recallX, cardY - 19, "recall")
-            .setDisplaySize(58, 58).setDepth(12)
+        const recallIcon = this.scene.add.image(recallX, cardY - 10, "recall")
+            .setDisplaySize(40, 40).setDepth(12)
             .setInteractive({ useHandCursor: true });
-        this.scene.add.text(recallX, cardY + 31, "Recall", {
-            fontSize: "12px", color: "#ffffff"
-        }).setOrigin(0.5).setDepth(12);
 
         const selectRecall = () => {
             this.selectedType = "recall";
@@ -106,21 +103,21 @@ export class DefenderToolbar {
         recallBackground.on("pointerdown", selectRecall);
         recallIcon.on("pointerdown", selectRecall);
 
-        const moveX = recallX + 120;
+        const moveX = recallX + 80;
 
-        this.scene.add.rectangle(moveX, cardY, 116, 122, 0x101b2a)
+        this.scene.add.rectangle(moveX, cardY, 76, 82, 0x101b2a)
             .setStrokeStyle(3, 0x647589).setDepth(9);
 
-        this.scene.add.rectangle(moveX, cardY, 106, 112, 0x243348, 0.98)
+        this.scene.add.rectangle(moveX, cardY, 66, 72, 0x243348, 0.98)
             .setStrokeStyle(1, 0x0c131e).setDepth(10);
 
-       const moveButton = this.scene.add.rectangle(moveX, cardY, 102, 106, this.normalColor).setStrokeStyle(1, 0x72839a).setDepth(11).setInteractive({useHandCursor:true});
+       const moveButton = this.scene.add.rectangle(moveX, cardY, 62, 66, this.normalColor).setStrokeStyle(1, 0x72839a).setDepth(11).setInteractive({useHandCursor:true});
 
         this.buttons.push(moveButton);
 
-       const moveIcon = this.scene.add.image(moveX,cardY -19, "move").setDisplaySize(58,58).setDepth(12).setInteractive({useHandCursor:true});
+       const moveIcon = this.scene.add.image(moveX,cardY -10, "move").setDisplaySize(40,40).setDepth(12).setInteractive({useHandCursor:true});
 
-        this.scene.add.text(moveX, cardY+31, "Move",{fontSize:"12px", color:"#ffffff"}).setOrigin(0.5).setDepth(12);
+        this.scene.add.text(moveX, cardY + 20, "⚡ 50",{fontSize:"11px", color:"#ffffff"}).setOrigin(0.5).setDepth(12);
 
         const selectMove = () => { 
             this.selectedType="move";
