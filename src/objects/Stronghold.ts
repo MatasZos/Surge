@@ -13,7 +13,7 @@ export class Stronghold extends Phaser.GameObjects.Sprite {
 
     private maxHealth: number;
     private healthFrame: Phaser.GameObjects.Image;
-    private healthBar:Phaser.GameObjects.Image;
+    private healthBar: Phaser.GameObjects.Rectangle;
     private healthText: Phaser.GameObjects.Text;
     private healthLabel: Phaser.GameObjects.Text;
 
@@ -32,40 +32,42 @@ export class Stronghold extends Phaser.GameObjects.Sprite {
         this.maxHealth = this.health;
  
        
-        const newHeight = GRID_ROWS * CELL_HEIGHT + 40;
-        const newWidth = 320;
-
-        this.setDisplaySize(newWidth, newHeight);
-        this.x -= (newWidth - 150) / 2;
-        this.x += 20;
         this.setDepth(2);
 
          // Health bar
-        const meterX=GRID_X-42;
-        const meterY=GRID_Y+90;
+        const meterX = GRID_X - 42;
+        const meterY = GRID_Y + 220;
 
         // Health label
-        this.healthLabel = scene.add.text(meterX,meterY-14,"BASE",{fontSize:"14px",color:"#ffffff"}).setOrigin(0.5).setDepth(20);
+        this.healthLabel = scene.add.text(meterX, meterY - 128, "BASE", {
+            fontSize: "14px", color: "#ffffff",
+        }).setOrigin(0.5).setDepth(20);
 
-        this.healthFrame = scene.add.image(meterX,meterY,"stronghold-hp-frame").setOrigin(0.5,0).setScale(3,8).setDepth(20);
-
-        this.healthBar = scene.add.image(meterX,meterY,"stronghold-hp-fill").setOrigin(0.5,0).setScale(3,8).setDepth(21);
+        this.healthFrame = scene.add.image(meterX, meterY, "stronghold-hp-frame")
+            .setDisplaySize(232, 28).setAngle(-90).setDepth(20);
+        this.healthBar = scene.add.rectangle(meterX, meterY + 99, 7, 198, 0x75e8fa)
+            .setOrigin(0.5, 1).setDepth(21);
 
         // Health text
-        this.healthText = scene.add.text(meterX-20, meterY+274,"", {fontSize:"16px",color: "#ffffff"}).setOrigin(0.5).setDepth(20);
+        this.healthText = scene.add.text(GRID_X - 113, GRID_Y + GRID_ROWS * CELL_HEIGHT + 18, "", {
+            fontSize: "16px", color: "#ffffff"
+        }).setOrigin(0.5).setDepth(20);
 
         this.updateHealthBar();
     }
 
     private updateHealthBar() {
-        const ratio = this.maxHealth>0?Phaser.Math.Clamp(this.health/this.maxHealth,0,1):0;
-
-        const fillHeight = Math.round(24*ratio);
-        this.healthBar.setVisible(fillHeight>0);
-
-        if(fillHeight >0){
-            this.healthBar.setCrop(0,28 - fillHeight,16,fillHeight);
+        const ratio = this.maxHealth > 0
+            ? Phaser.Math.Clamp(this.health / this.maxHealth, 0, 1)
+            : 0;
+        this.healthBar.setScale(1, ratio).setVisible(ratio > 0);
+        let color = 0x75e8fa;
+        if (ratio <= 0.3) {
+            color = 0xff6678;
+        } else if (ratio <= 0.6) {
+            color = 0xffb759;
         }
+        this.healthBar.setFillStyle(color);
         this.healthText.setText(`${this.health} / ${this.maxHealth} HP`);
     }
 

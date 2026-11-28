@@ -2,8 +2,6 @@
 import Phaser from "phaser";
 
 import {
-    GAME_WIDTH,
-    GAME_HEIGHT,
     GRID_ROWS,
     GRID_COLS,
     GRID_X,
@@ -15,19 +13,20 @@ import {
 import type {Grid} from "../grid/Grid.ts";
 import { getCellCenter, getGridPosition } from "../grid/GridPosition.ts";
 import { Stronghold } from "../objects/Stronghold.ts";
+import { drawPowerStation, drawSubstation } from "./PowerStationArt.ts";
 
 
 export class BattlefieldView {
     constructor(private scene: Phaser.Scene) {}
 
     createStronghold(): Stronghold {
-        const width = 150;
         const gridHeight = GRID_ROWS * CELL_HEIGHT;
-        const x = GRID_X - width / 2;
+        const x = GRID_X - 108;
         const y = GRID_Y + gridHeight / 2;
         const stronghold = new Stronghold(this.scene, x, y, "stronghold");
-        stronghold.setDisplaySize(width, gridHeight + 40);
-        stronghold.setDepth(2);
+        stronghold.setDisplaySize(194, gridHeight);
+        stronghold.setVisible(false);
+        drawSubstation(this.scene);
         return stronghold;
     }
 
@@ -97,20 +96,13 @@ updateLevelIndicator(level: number): void {
 
     
 createBackground(): void {
-    const background = this.scene.add.image(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2,
-        "battlefield"
-    );
-
-    background.setDisplaySize(GAME_WIDTH, GAME_HEIGHT);
-    background.setDepth(-10);
+    drawPowerStation(this.scene);
 }
 
 
     drawGrid(): void {
         const graphics = this.scene.add.graphics();
-        graphics.lineStyle(2, 0xffffff, 0.5);
+        graphics.lineStyle(2, 0x8196ae, 0.65);
 
         for (let row = 0; row < GRID_ROWS; row++) {
             for (let col = 0; col < GRID_COLS; col++) {
