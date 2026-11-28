@@ -32,6 +32,20 @@ export class DefenderToolbar {
     ) {
         this.drawToolbar();
         this.updateUnlocks(1);
+        
+        //listen for selection cancellation
+        this.scene.events.on("clear-selection", this.clearSelection, this);
+
+        this.scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+            this.scene.events.off("clear-selection", this.clearSelection, this);
+        });
+    }
+
+    //clear the current toolbar selection
+    public clearSelection(): void {
+        this.selectedType = null;
+        this.hoveredType = null;
+        this.resetButtons();
     }
 
     private resetButtons(): void {

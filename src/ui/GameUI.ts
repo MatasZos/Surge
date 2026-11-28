@@ -49,6 +49,11 @@ export class GameUI {
         this.waveText.setDepth(22);
     }
 
+    //clear the selected toolbar button
+    public clearSelection(): void {
+        this.toolbar.clearSelection();
+    }
+
     // Update the energy display
     public updateEnergy(): void {
         this.energyHUD.update();

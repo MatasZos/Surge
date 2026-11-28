@@ -36,6 +36,11 @@ export class DefenderMovement {
         this.selectedDefender = null;
     }
 
+    //check if a defender is selected
+    public hasSelection(): boolean {
+        return this.selectedDefender?.active === true;
+    }
+
     // Move the selected defender to a new cell
     public move(pointer: Phaser.Input.Pointer): void {
         // Ignore clicks on existing defenders
