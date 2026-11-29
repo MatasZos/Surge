@@ -1,10 +1,23 @@
+# SURGE
+
+## Run the Game
+
+**In Celbridge**  
+Open `Surge game.celbridge`. Wait for the build, open `dist/index.html` in the preview, and click **New Game**. Refresh the preview after rebuilding. See [Celbridge setup](CELBRIDGE.md) for the console shortcuts. The in-game Options screen is planned.
+
+**In a browser**  
+With Deno installed, run these commands from the project folder and open [the local game](http://127.0.0.1:8000/). See [Deno installation](README_deno_install.md) and [Deno tooling](README_deno_tooling.md).
+
+```sh
+deno task build
+deno task serve
+```
 
 ## 1. Game Overview
 
 ### 1.1 Game Concept
 
-SURGE is a 2D tower-defence game based on Humans VS Machines. 
-The Player must defend their stronghold from waves of machines by placing different human defenders on a battlefield grid
+SURGE is a 2D lane-based tower-defence game. A ruined city has gone dark, and its last power station is still running. Place defenders on the grid and protect the Stronghold from waves of enemies emerging from the darkness.
 
 Players must manage energy, position defenders effectively, and prevent enemies from reaching and destroying their Stronghold.
 
@@ -21,12 +34,12 @@ SURGE is inspired by tower-defence games such as Plants vs. Zombies, in particul
 #### 1.4 Core Gameplay
 
 The player can:
-- Select defenders from a vertical toolbar
+- Select defenders from a horizontal toolbar across the top
 - Place defenders on available battlefield grid cells
 - Spend energy to place defenders
 - Use Shooters and Dual Barrel defenders to attack enemies automatically
 - Use Generators to produce additional energy
-- Use Barricades to block approaching machines
+- Use Barricades to block approaching ground enemies
 - Collect energy pickups produced by Generators or dropped by defeated enemies
 - Aim is to protect the Stronghold from enemy attacks
 - Drag and drop defenders onto available battlefield cells
@@ -39,9 +52,9 @@ The player can:
 - Prepare for the next wave during intermissions
 - Complete levels by defeating the required enemies
 - Fight the Overlord Boss Enemy in the final level
-- Upgrade placed defenders from Level 1 to Level 2 using energy
+- Upgrade placed defenders to Level 2 and Level 3 using energy
 - View upgrade costs through a clickable defender upgrade menu
-- See a green Level 2 indicator on upgraded defenders
+- See level badges and animated auras on upgraded defenders
 - Increase defender damage, health or energy production through upgrades
 - Receive a 50% energy refund when recalling defenders
 - Unlock additional defenders as the player progresses through levels
@@ -62,18 +75,18 @@ The battlefield background has been updated with a new industrial design.
 
 The grid size and position were adjusted to match the tiles in the background. The game still uses a 9-column by 5-row grid.
 
-The stronghold is now a separate image instead of being part of the battlefield background. Its width, height and position can be adjusted independently.
+The power substation is drawn separately from the battlefield grid.
 
 ### 2.2 Defender Selection Toolbar
 
-A vertical defender selection toolbar that is connected to the main game scene.
+A horizontal defender selection toolbar that is connected to the main game scene.
 
 The toolbar includes:
 - Shooter, Generator, Barricade and Dual Barrel selection
 - Defender sprite icons
 - Energy cost labels
 - Visual highlighting for the selected defender
-- A dedicated sidebar seperated from the battlefield
+- A top toolbar for defenders and separate Recall and Move controls below the grid
 - A display showing the players current spendable energy
 - Individual placement cooldown countdowns for each defender
 - Additional defender options including Cryo Gunner, Landmine and Scrapper
@@ -88,12 +101,12 @@ The toolbar includes:
 
 The main resource for the defenders is energy. Each defender will have a different cost of energy. 
 
-The player begins with 500 energy.
+The player begins with 200 energy.
 
 Shooter - 100 Energy Cost
 Generator - 50 Energy Cost
-Barricade - 125 Energy Cost
-Dual Barrel - 200 Energy Cost
+Barricade - 175 Energy Cost
+Dual Barrel - 275 Energy Cost
 
 Energy is managed through a separate EnergyManager class.
 
@@ -107,7 +120,7 @@ Passive energy regeneration has also been implemented. The player now receives e
 ### 2.4 Generator Defender
 The Generator produces collectible energy pickups.
 
-- Energy pickups provide 25 energy
+- Generator pickups provide 50 energy at base level
 - The player clicks pickups to collect them
 - Uncollected energy pickups disappear after a period of time
 - Generated energy can be used to purchase additional defenders
@@ -123,7 +136,7 @@ Projectiles deal damage when they collide with enemies, and enemies are destroye
 
 ### 2.6 Barricade Defender
 
-The Barricade is a defensive unit that is designed to block approaching machine enemies.
+The Barricade is a defensive unit that is designed to block approaching enemies.
 
 It has significantly more health than attacking defenders.
 
@@ -141,7 +154,7 @@ The Dual Barrel:
 - The Dual Barrel now uses separate projectile statistics, allowing its projectile damage and speed to be configured independently.
   
 ### 2.8 Melee Enemy
-The Melee Enemy is the currently implemented machine enemy type
+The Melee enemy walks down its lane and attacks at close range.
 
 The Melee Enemy:
 - Spawns on the right hand side of the battlefield
@@ -151,23 +164,23 @@ The Melee Enemy:
 -  Can damage the Stronghold upon reaching it
 -  Also receives retaliation damage from the Stronghold
 
-  The current Melee Enemy has 200 health and deals 25 damage per attack
+  The Melee enemy has 200 base health and 50 base damage.
 
 ### 2.9 Ranged Enemy
-The Ranged Enemy is the currently implemented machine enemy type that attacks from a distance.
+The Ranged enemy attacks from a distance.
 
 The Ranged Enemy:
 - Spawns on the right hand side of the battlefield
 - Moves towards the stronghold
 - Stops moving when defenders or the stronghold are within its 300px shooting range
-- Fires blue projectiles every 2 seconds
+- Fires red projectiles every 2 seconds
 - Can damage defenders and the stronghold with its projectiles
 - Can be damaged and destroyed by defenders
 
-  The current Ranged Enemy has 150 health and deals 20 damage per projectile
+  The Ranged enemy has 420 base health and deals 32 base damage per projectile.
 
 ### 2.10 Crusher Enemy
-The Crusher is a larger, heavily armoured machine enemy
+The Crusher is a larger, heavily armoured enemy.
 
 It moves much slower than standard enemies but has significantly more health and deals greater damage during close-range attacks.
 
@@ -196,25 +209,25 @@ Health and damage statistics can be adjusted in the gameplay spreadsheet
 
 The Stronghold is the player's main structure and must be protected
 
-Its current and maximum health is displayed using a health bar positioned above the Stronghold
+The Stronghold starts with 750 health. A vertical meter beside the power station shows its current and maximum health.
 
 When enemies damage the Stronghold, the health bar decreases
 
 Stronghold retaliation has also been implemented
-- When Melee or Crusher enemies attack the Stronghold directly, the Stronghold deals damage back to the enemy if it survives the attack
+- When Melee, Crusher, or Drone enemies attack the Stronghold directly, the Stronghold deals damage back to the enemy if it survives the attack
 - Ranged Enemies are not affected by this retaliation because they attack from a distance
 
-The Stronghold has also received a new design with thicker armour, turrets and blue lighting.
+The Stronghold is presented as a power substation with tanks, switchgear, and blue-lit connections.
 
-Its image size and position can now be adjusted in Stronghold.ts without changing the battlefield grid. The existing health and collision systems remain unchanged.
+PowerStationArt.ts draws the substation, and Stronghold.ts manages its health and collision boundary.
 
 ### 2.13 Energy Drops from Defeated Enemies
 Enemies have a chance to drop collectible energy when defeated
 
 In the current state:
-- Each defeated enemy has a 40% chance to drop an energy pickup
+- Each defeated enemy has a 25% chance to drop an energy pickup
 - The pickup appears near the enemy's death position
-- Collecting the pickup rewards the player with 20 bonus energy
+- Collecting the pickup rewards the player with 25 bonus energy
 - Uncollected pickups disappear after a period of time (similarly to how the energy pickup disappears on the Generator)
 
 ### 2.14 Enemy Spawning and WaveManager
@@ -234,6 +247,10 @@ Players can also start the next wave early to receive bonus energy instead of wa
 
 A level indicator has been added so players can see which level they are currently playing.
 
+Each wave has its own budget, spawn interval, batch size, and enemy weights. The game filters by unlock level and remaining budget before choosing a type. On Level 3, Wave 2 starts with 115 points. With 15 left, Melee (5) and Ranged (10) can still spawn. Crusher (20) is over budget.
+
+Melee, Ranged, Crusher, and Drone spawn beyond the right edge and move in at their normal speeds. Hijackers descend from above. The Drone flies past defenders and can deal 10 base damage when it reaches the Stronghold.
+
 ### 2.15 Stronghold Destruction and Game Over
 When Stronghold health reaches zero, a destruction event is triggered.
 
@@ -244,9 +261,9 @@ The game over screen provides two options:
 - Main Menu: Returns to the title scree
 
 ### 2.16 Main Menu
-SURGE includes a main menu featuring a background (artwork), a game title, subtitle and Play button
+The main menu uses a ruined-city background, animated fog and lightning, and a New Game button.
 
-The menu uses a separate webpage layout whereas the gameplay uses its own interface.
+The main menu and gameplay run in separate Phaser scenes.
 
 ### 2.17 Sound Effects
 
@@ -264,7 +281,7 @@ These include:
 
 The Cryo Gunner is another attacking defender that can be placed on the battlefield grid.
 
-It gives the player another option for dealing with approaching machine enemies.
+It gives the player another option for dealing with approaching enemies.
 
 ### 2.19 Landmine Defender
 
@@ -306,7 +323,7 @@ Once the required enemies have been defeated, the level completion condition is 
 
 ### 2.24 Overlord Boss Enemy
 
-The Overlord is a Boss Enemy that appears during the final wave of Level 5.
+The Overlord is a Boss Enemy that appears after the regular waves on Level 5.
 
 It provides an additional challenge for the player, and defenders from all five lanes can attack it.
 
@@ -336,14 +353,14 @@ Several improvements have been made to the gameplay.
 
 ### 2.26 Defender Upgrade System
 
-The game now includes a Level 2 upgrade system for placed defenders.
+Placed defenders can be upgraded twice.
 
 - Players can click on a placed defender to open the upgrade menu
-- Defenders can be upgraded from Level 1 to Level 2 using energy
+- Defenders can be upgraded to Level 2 and Level 3 using energy
 - Each defender has its own upgrade cost controlled through the Excel spreadsheet
 - The system checks if the player has enough energy before upgrading
-- Once upgraded, the menu displays MAX LEVEL
-- Upgraded defenders display a green Level 2 label and outline
+- The menu displays MAX LEVEL at Level 3
+- Upgraded defenders display a level badge and an animated aura
 - Recalling an upgraded defender resets it back to Level 1 when placed again
 
 The upgrade system gives players more options when deciding how to spend their energy.
@@ -357,7 +374,7 @@ Each defender receives a different improvement when upgraded to Level 2.
 - Cryo Gunner: 1.5x damage
 - Landmine: 1.5x damage
 - Scrapper: 1.5x damage against Crushers
-- Generator: 1.5x energy generation
+- Generator: 1.2x energy per pickup
 - Barricade: 1.5x maximum health
 
 The upgrade multipliers are controlled through the Excel spreadsheet and exported to CSV, allowing the values to be changed without hardcoding them.
@@ -421,9 +438,7 @@ A new visual indicator has also been added to show when a defender reaches Level
 
 Players can move a defender that is already on the battlefield to another empty grid cell.
 
-To move a defender, select Move in the defender toolbar, click the defender, then click an enemy cell. While Move mode is active, empty cells are highlighted in green and occupied cells are highlighted in green and occupied cells are highlighted in red. After the move, the old cell turns green and the new cell turns red.
-
-Moving costs 50 energy, and each defender can only be moved once.
+Click Move below the grid, select a defender, and click an empty tile. Green highlights show empty tiles and red highlights show occupied tiles. Moving costs 50 energy. Each defender can move once and displays a MOVED badge in Move mode. Press Esc or click Move again to cancel.
 
 ### 2.33 Developer Menu
 
@@ -474,13 +489,15 @@ SURGE is primarily controlled using the mouse.
 | Preview Placement | Drag a defender over the battlefield to see available cells |
 | Remove Defender | Use the Recall button to remove a placed unit |
 | Collect Energy | Left-click an energy pickup |
-| Start Game | Click the Play button |
+| Start Game | Click New Game |
 | Restart Game | Click the Restart button on the Game Over screen |
 | Return to Main Menu | Click the Main Menu button on the Game Over screen |
 | Upgrade Defender | Click a placed defender and select Upgrade from the menu |
-| Close Upgrade Menu | Click outside the upgrade menu |
+| Close Upgrade Menu | Click outside the menu, click ×, or press Esc |
 | Start Wave Early | Click the early wave start button |
-| Move Defender | Select the move defender option in the toolbar |
+| Move Defender | Click Move below the grid, then select a defender and an empty tile |
+| Cancel Move or Recall | Press Esc or click the active button again |
+| Pause | Click Pause |
 | Open Developer Menu | Press F2 |
 | Select Test Level | Click a level button in the developer menu |
 
@@ -509,8 +526,8 @@ The project uses:
 | `src/helpers/BossMusic.ts` |	Controls the music played during the Overlord boss fight.
 | `src/enemies/BossAbilities.ts` |	Controls the Overlord's projectile attacks and other abilities.
 | `src/scenes/` | Contains the Main Menu, Game Scene Game Over scenes and Level Completion Scenes. |
-| `src/defenders/` | Contains defender classes such as Shooter, Generator, Barricade Dual Barrel Cryo Gunner, Landmine, Scrapper, Drone, Hijacker and OverLord Boss. |
-| `src/enemies/` | Contains Melee, Ranged and Crusher enemy classes, Overlord Boss enemy classes including their movement and combat behaviour. |
+| `src/defenders/` | Contains Shooter, Generator, Barricade, Dual Barrel, Cryo Gunner, Landmine, and Scrapper. |
+| `src/enemies/` | Contains the Melee, Ranged, Crusher, Drone, Hijacker, and Overlord classes and their combat behaviour. |
 | `src/grid/` | Manages the battlefield grid, individual cells and defender placement. |
 | `src/managers/` | Contains gameplay managers inclduing energy management and WaveManager for enemy spawning and wave progression. |
 | `src/systems/` | Handles collision detection and combat interactions. |
@@ -542,7 +559,8 @@ The spreadsheet contains separate worksheets for:
 - Energy
 - Stronghold
 - Waves and enemy spawning
-This allows us to adjust any of these values such as health, damage, movement speed, energy costs, cooldowns and spawn probabilities to be adjusted instantly
+- Wave Plan with a budget, spawn interval, batch size, and enemy weights for each wave
+The workbook lets us adjust health, damage, speed, energy costs, cooldowns, and spawn weights. The game reads the changes after export and rebuild.
 The configuration also allows gameplay values to be adjusted as new defenders, enemies and levels are added.
 
 The Excel configuration now also includes individual defender upgrade costs and Level 2 multipliers.
@@ -553,6 +571,8 @@ The Excel configuration now also includes individual defender upgrade costs and 
 - Scrapper statistics are also included in the spreadsheet
 These values are exported to CSV and used by the game, making it easier to balance defender upgrades without changing the main gameplay code.
 
+
+To apply changes, save the workbook to run the Celbridge export trigger, or run `%run config/export_config.py` in the Celbridge Python console. Rebuild and refresh the preview so the game reads the updated CSVs.
 
 ## 5 Game Features
 
@@ -568,9 +588,9 @@ These values are exported to CSV and used by the game, making it easier to balan
 | Barricade Defender | 2 | Defensive unit with high health used to block approaching enemies. | Implemented |
 | Generator Defender | 3 | Produces collectible energy pickups for the player. | Implemented |
 | Dual Barrel Defender | 2 | Attacking defender that fires two projectiles in quick succession. | Implemented |
-| Melee Enemy | 1 | Basic machine enemy that attacks defenders and the Stronghold at close range. | Implemented |
-| Ranged Enemy | 2 | Machine enemy capable of firing projectiles from a distance. | Implemented |
-| Crusher Enemy | 2 | Larger machine enemy with increased health and damage. | Implemented |
+| Melee Enemy | 1 | Basic enemy that attacks defenders and the Stronghold at close range. | Implemented |
+| Ranged Enemy | 2 | Enemy capable of firing projectiles from a distance. | Implemented |
+| Crusher Enemy | 2 | Larger enemy with increased health and damage. | Implemented |
 | Health / Damage System | 1 | Allow defenders, enemies and the Stronghold to take damage. | Implemented |
 | Health Bars | 2 | Display remaining health for defenders, enemies and the Stronghold. | Implemented |
 | Cooldown Indicators | 2 | Display countdown timers for defender placement cooldowns. | Implemented |
@@ -625,15 +645,16 @@ These values are exported to CSV and used by the game, making it easier to balan
 | Scrapper Rapid Recovery | 2 | Level 3 Scrapper gains rapid recovery. | Implemented |
 | Generator Energy Jackpot | 2 | Level 3 Generator gains an energy jackpot ability. | Implemented |
 | Level 3 Visual Indicator | 2 | Displays a new indicator for Level 3 defenders. | Implemented |
-| Defender Move Button | 2 | Adds a move defender button to the toolbar. | Implemented |
+| Defender Move Button | 2 | Provides a Move button below the grid. | Implemented |
 | Developer Menu | 2 | Allows developers to quickly test different game levels. | Implemented |
 | Developer Level Selection | 2 | Press F2 to open a menu and select Levels 1 to 5. | Implemented |
 | Level 1 Tutorial | 2 | Guides players through Generator placement, energy collection and Shooter placement. | Implemented |
 | Defender Upgrade Animations | 2 | Displays blue and purple animated auras and an upgrade effect. | Implemented |
 | Defender Upgrade Feedback | 2 | Displays colour-coded messages for upgrade availability, insufficient energy and maximum level. | Implemented |
 | Wave and Level HUD Improvements | 2 | Improves the wave progress bar, level indicator and countdown display. | Implemented |
-
-
+| Pause and Resume | 2 | Pause and resume from the in-game menu. | Implemented |
+| Defender Repositioning | 2 | Move a defender to an empty cell once for 50 energy. | Implemented |
+| Defender Unlock Screen | 2 | Show the upcoming defender and its sprite on level completion. | Implemented |
 
 ### 5.2 Planned Features
 
@@ -641,8 +662,7 @@ These values are exported to CSV and used by the game, making it easier to balan
 |---|:---:|---|---|
 | Gameplay Balancing | 2 | Adjust gameplay values to improve the overall game balance. | Planned |
 | Defender Costs and Cooldowns | 2 | Adjust defender energy costs and placement cooldowns using the Excel spreadsheet. | Planned |
-| Pause and Resume | 2 | Allow players to pause and resume the game. | Planned |
-| Defender Repositioning | 2 | Allow players to move placed defenders to another available grid cell. | In Progress |
+| Game Settings | 2 | Add the Options screen. | Planned |
 
 
 ## 6 Development Progress
@@ -723,7 +743,13 @@ Completed development work includes:
 
 ## 7 Game Screenshots
 
-The following screenshots show the current state of SURGE and some of the gameplay features that have been implemented.
+These two screenshots show the current main menu and battlefield.
+<img width="1400" height="800" alt="main-menu" src="https://github.com/user-attachments/assets/3ef34294-43b1-4e54-ab2c-565386d67dc7" />
+
+<img width="1400" height="800" alt="gameplay" src="https://github.com/user-attachments/assets/c19a270b-a32e-40e2-a6b5-f904e8076236" />
+
+
+The screenshots below record earlier stages of development.
 
 ### 7.1 Main Menu
 <img width="1825" height="1012" alt="image" src="https://github.com/user-attachments/assets/318b7ed1-abf8-48a4-9ac5-ba0db93dc6e5" />
@@ -769,7 +795,7 @@ Here are some tips to help players defend their Stronghold:
 - Try different defender combinations when dealing with stronger enemies.
 - Make sure all five lanes are defended when fighting the Overlord Boss.
 - Upgrade defenders to Level 2 to increase their effectiveness.
-- Upgrade Generators to produce 1.5x more energy.
+- Upgrade Generators to produce 1.2x as much energy per pickup.
 - Upgrade Barricades to increase their health by 1.5x.
 - Use Level 2 Scrappers against Crushers for additional damage.
 - Recall defenders that are no longer needed to receive a 50% energy refund.
@@ -783,9 +809,9 @@ SURGE is being developed as part of our Game Development project.
 
 The team members are:
 
-- Vladyslav Brykaylo B00162071
-- Matas Zostautas B00163914
-- Mateusz Kietrys B00160065
+- Vladyslav Brykaylo
+- Matas Zostautas
+- Mateusz Kietrys
 
 
 ## 10 Resources and Credits
@@ -795,7 +821,7 @@ The team members are:
 - Phaser Official Documentation : https://docs.phaser.io/
   Main framework used for game objects, scenes, input, graphics, movement and sound.
 
-- Phaser 4 Learning Guide - Matt Smith : https://docs.phaser.io/
+- Phaser 4 Learning Guide by Matt Smith. [Phaser 4 Guide](https://github.com/dr-matt-smith/phaser4-101)
   Educational reference covering Phaser 4, TypeScript, Deno, scenes, game loops and game development with Celbridge.
 
 - TypeScript Handbook - Classes: https://www.typescriptlang.org/docs/handbook/2/classes.html
@@ -893,6 +919,37 @@ The team members are:
   Used for exporting defender upgrade costs and multipliers from Excel into CSV files.
   
 
+### 10.8 References for Simplifying the Code
+
+- Basic TypeScript, loops, conditionals, functions, and classes. [Matt Smith’s TypeScript 101](https://github.com/dr-matt-smith/TS101)
+- Function parameters and return types. [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/functions.html)
+- Essential types and classes. [Total TypeScript Essentials](https://www.totaltypescript.com/books/total-typescript-essentials)
+
+### 10.9 Asset Credits
+
+| Used in SURGE | Creator and original pack |
+| --- | --- |
+| Main menu ruined-city background | Dungeon Table · [Wasteland City – Parallax Background](https://dungeontable.itch.io/wasteland-city-parallax-background) |
+| Main menu fog and lightning | Willosuna · [Pixel Weather VFX Lite](https://willosuna.itch.io/pixel-weather-vfx-lite) |
+| Main menu panel and button art | ROHHSA · [Complete and Free PSX UI](https://rohhsa.itch.io/free-psx-ui) |
+| Battlefield night layers, tiles, and power-station props | CraftPix · [Power Station Free Tileset Pixel Art](https://craftpix.net/freebies/power-station-free-tileset-pixel-art/) |
+| Current Stronghold health-bar frame | CraftPix · [Free GUI for Cyberpunk Pixel Art](https://craftpix.net/freebies/free-gui-for-cyberpunk-pixel-art/) |
+| Drone and Hijacker | CraftPix · [Free Drones Pack Pixel Art](https://craftpix.net/freebies/free-drones-pack-pixel-art/) |
+| Barricade | Admurin · [Enemy: Golem Reinforced](https://admurin.itch.io/enemy-golem-reinforced) |
+| Cryo Gunner | Admurin · [Bosses – Cat](https://admurin.itch.io/bosses-cat) |
+| Landmine | Wasaby Games · [Exploding Crab](https://wasaby-games.itch.io/exploding-crab-enemy) |
+| Scrapper | rvros · [Animated Pixel Slime](https://rvros.itch.io/pixel-art-animated-slime) |
+| Melee enemy | Kronovi- · [Boss: Undead Executioner](https://darkpixel-kronovi.itch.io/undead-executioner) |
+| Ranged enemy | Warren Clark (lionheart963) · [Wizard Sprite](https://lionheart963.itch.io/wizard) |
+| Crusher | zneeke · [Dark Fantasy Big Boss 1](https://zneeke.itch.io/dark-fantasy-big-boss-1) |
+| Overlord sprite, arm projectile, and laser | Kronovi- · [Boss: Mecha-Stone Golem](https://darkpixel-kronovi.itch.io/mecha-golem-free) |
+
+**Earlier artwork kept in the repository**  
+The earlier Stronghold meter assets came from [Basic Pixel Health Bar and Scroll Bar by BDragon1727](https://bdragon1727.itch.io/basic-pixel-health-bar-and-scroll-bar).
+
+**Credits to confirm with the team**  
+The original sources for the Shooter, Generator and Dual Barrel sprites, the Move and Recall icons, the energy and upgrade effect sprites, and the older battlefield and Stronghold art still need to be confirmed. For audio, the boss music file matches a local copy titled *Iron Pulse Uprising*. Its creator and source, the background track credit, and the individual sound effect credits still need confirmation.
+
 ## 11 Licence
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more information.
+See [LICENSE](LICENSE) for the project code licence. Third-party art and audio are subject to their creators’ terms.
