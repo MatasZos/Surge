@@ -3,7 +3,7 @@
 ## Run the Game
 
 **In Celbridge**  
-Open `Surge game.celbridge`. Wait for the build, open `dist/index.html` in the preview, and click **New Game**. Refresh the preview after rebuilding. See [Celbridge setup](CELBRIDGE.md) for the console shortcuts. The in-game Options screen is planned.
+Open `Surge game.celbridge`. Wait for the build, open `dist/index.html` in the preview, and click **New Game**. Refresh the preview after rebuilding. See [Celbridge setup](CELBRIDGE.md) for the console shortcuts. Choose **Options** from the main menu for a sound toggle and a quick guide to the controls, defenders, and enemies.
 
 **In a browser**  
 With Deno installed, run these commands from the project folder and open [the local game](http://127.0.0.1:8000/). See [Deno installation](README_deno_install.md) and [Deno tooling](README_deno_tooling.md).
@@ -263,7 +263,7 @@ The game over screen provides two options:
 ### 2.16 Main Menu
 The main menu uses a ruined-city background, animated fog and lightning, and a New Game button.
 
-The main menu and gameplay run in separate Phaser scenes.
+The main menu and gameplay run in separate Phaser scenes. The Options page lists defender unlock levels and explains what each unit does. Select Back or press Esc to return to the main menu.
 
 ### 2.17 Sound Effects
 
@@ -655,6 +655,7 @@ To apply changes, save the workbook to run the Celbridge export trigger, or run 
 | Pause and Resume | 2 | Pause and resume from the in-game menu. | Implemented |
 | Defender Repositioning | 2 | Move a defender to an empty cell once for 50 energy. | Implemented |
 | Defender Unlock Screen | 2 | Show the upcoming defender and its sprite on level completion. | Implemented |
+| Game Settings | 2 | Provides a sound toggle for the current session and a guide to controls, defenders, and enemies. | Implemented |
 
 ### 5.2 Planned Features
 
@@ -662,7 +663,6 @@ To apply changes, save the workbook to run the Celbridge export trigger, or run 
 |---|:---:|---|---|
 | Gameplay Balancing | 2 | Adjust gameplay values to improve the overall game balance. | Planned |
 | Defender Costs and Cooldowns | 2 | Adjust defender energy costs and placement cooldowns using the Excel spreadsheet. | Planned |
-| Game Settings | 2 | Add the Options screen. | Planned |
 
 
 ## 6 Development Progress
