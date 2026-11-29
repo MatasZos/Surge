@@ -95,7 +95,7 @@ export class DefenderUpgradeIndicator {
         this.aura.setPosition(this.defender.x, this.defender.y + this.defender.displayHeight / 2 - 12);
 
         //position the level text above the defender
-        this.levelText.setPosition(this.defender.x, this.defender.y - this.defender.displayHeight / 2 - 35);
+        this.levelText.setPosition(this.defender.x, this.defender.y + this.defender.displayHeight / 2 - 12);
 
         this.aura.setVisible(true);
         this.levelText.setVisible(true);
