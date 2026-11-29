@@ -30,6 +30,9 @@ export class EnemySpawner {
         const x = GRID_X + GRID_COLS * CELL_WIDTH + 50;
         const y = getRowCenterY(row);
         const enemy = this.createEnemy(enemyType, x, y);
+        if (enemyType !== "hijacker") {
+            enemy.enterFromRight(x);
+        }
 
         const level = this.waveManager.getCurrentLevel();
         const healthMultiplier = 1 + (level - 1) * SETTINGS.waves.enemyHealthIncreasePerLevel;

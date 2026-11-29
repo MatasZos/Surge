@@ -84,7 +84,6 @@ export class RangedEnemy extends Enemy {
     }
 
     move(delta: number) {
-
         // Check for defenders in shooting range
         const defenderInRange = this.defenders.some(defender =>
             defender.active &&
@@ -102,7 +101,7 @@ export class RangedEnemy extends Enemy {
             this.x - strongholdX <= SETTINGS.enemies.ranged.attackRange;
 
         // Stop and shoot
-        this.isAttacking = defenderInRange || strongholdInRange;
+        this.isAttacking = this.entranceEndX === null && (defenderInRange || strongholdInRange);
 
         if(this.isAttacking){
             if(!this.anims.isPlaying || this.anims.currentAnim?.key !== "wizard-attack"){

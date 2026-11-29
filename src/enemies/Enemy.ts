@@ -9,6 +9,12 @@ export class Enemy extends Phaser.GameObjects.Sprite {
     damage: number;
     projectileDamageMultiplier = 1;
     isAttacking: boolean = false;
+    protected entranceEndX: number | null = null;
+
+    enterFromRight(endX: number): void {
+        this.entranceEndX = endX;
+        this.x += this.scene.scale.width - this.getBounds().left + 4;
+    }
 
     private slowMultiplier = 1;
     private slowedUntil = 0;
@@ -214,6 +220,9 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         }
 
         this.x -= this.speed * this.slowMultiplier * (delta / 1000);
+        if (this.entranceEndX !== null && this.x <= this.entranceEndX) {
+            this.entranceEndX = null;
+        }
         }
 
     destroy(fromScene?: boolean) {
