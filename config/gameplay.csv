@@ -29,7 +29,7 @@ enemies.boss.projectile_speed,0
 enemies.boss.projectile_damage,0
 enemies.drone.health,425
 enemies.drone.speed,26
-enemies.drone.damage,0
+enemies.drone.damage,10
 enemies.drone.attack_interval_ms,0
 enemies.drone.attack_range,0
 enemies.drone.projectile_speed,0
