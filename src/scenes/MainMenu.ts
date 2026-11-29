@@ -66,8 +66,18 @@ export class MainMenu extends Phaser.Scene {
         // Play button
         const playButton = this.add.image(110, 330,"newGameButton").setOrigin(0,0.5).setDisplaySize(260,47.5).setAlpha(0.8);
 
-        //options button
-        this.add.image(110,420,"optionsButton").setOrigin(0,0.5).setDisplaySize(205,55).setAlpha(0.8);
+        const optionsButton = this.add.image(110, 420, "optionsButton")
+            .setOrigin(0, 0.5).setDisplaySize(205, 55).setAlpha(0.8)
+            .setInteractive({ useHandCursor: true });
+        optionsButton.on("pointerover", () => {
+            optionsButton.setAlpha(1);
+            SoundManager.play(this, "sfx_ui_hover");
+        });
+        optionsButton.on("pointerout", () => optionsButton.setAlpha(0.8));
+        optionsButton.on("pointerdown", () => {
+            SoundManager.play(this, "sfx_ui_click");
+            this.scene.start("OptionsScene");
+        });
 
         playButton.setInteractive({ useHandCursor: true });
 

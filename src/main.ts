@@ -4,6 +4,7 @@ import { MainMenu } from "./scenes/MainMenu.ts";
 import { PauseScene } from "./scenes/PauseScene.ts";
 import { GameOver } from "./scenes/GameOver.ts";
 import { LevelComplete } from "./scenes/LevelComplete.ts";
+import { OptionsScene } from "./scenes/OptionsScene.ts";
 
 import { loadConfig } from "./config/config.ts";
 import { loadWavePlan } from "./config/wavePlan.ts";
@@ -34,7 +35,7 @@ async function startGame(){
             }
         },
 
-        scene: [MainMenu,GameScene, GameOver, LevelComplete, PauseScene]
+        scene: [MainMenu, GameScene, GameOver, LevelComplete, PauseScene, OptionsScene]
     });
 
 }
