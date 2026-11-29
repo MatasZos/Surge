@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { DEFENDER_DETAILS } from "../config/defenderUnlocks.ts";
 import { SoundManager } from "../helpers/SoundManager.ts";
 
 export class LevelComplete extends Phaser.Scene {
@@ -16,6 +17,11 @@ export class LevelComplete extends Phaser.Scene {
         const x = this.scale.width / 2;
         const y = this.scale.height / 2;
         const isFinalLevel = this.completedLevel >= 5;
+        const nextLevel = this.completedLevel + 1;
+        const unlocks = isFinalLevel ? [] : Object.entries(DEFENDER_DETAILS)
+            .filter(([, defender]) => defender.unlockLevel === nextLevel);
+        const hasUnlocks = unlocks.length > 0;
+        const buttonY = hasUnlocks ? y + 143 : y + 85;
 
         // Play level completion sound
         SoundManager.play(this, "sfx_level_complete");
@@ -28,14 +34,14 @@ export class LevelComplete extends Phaser.Scene {
             x,
             y,
             600,
-            350,
+            hasUnlocks ? 440 : 350,
             0x1b2838,
         );
 
         panel.setStrokeStyle(3, 0x00ccff);
 
         // Title
-        this.add.text(x, y - 110, isFinalLevel ? "VICTORY!" : "LEVEL COMPLETE!", {
+        this.add.text(x, hasUnlocks ? y - 157 : y - 110, isFinalLevel ? "VICTORY!" : "LEVEL COMPLETE!", {
             fontSize: "46px",
             color: "#00ccff",
             fontStyle: "bold",
@@ -44,16 +50,29 @@ export class LevelComplete extends Phaser.Scene {
         // Message
         const message = isFinalLevel
             ? "All 5 levels completed! Stronghold defended!"
-            : "Stronghold successfully defended!";
-        this.add.text(x, y - 25, message, {
+            : `Level ${this.completedLevel} cleared. Stronghold defended!`;
+        this.add.text(x, hasUnlocks ? y - 96 : y - 25, message, {
             fontSize: "22px",
             color: "#ffffff",
         }).setOrigin(0.5);
 
+        if (hasUnlocks) {
+            this.add.text(x, y - 38, `DEFENDER UNLOCKED · LEVEL ${nextLevel}`, {
+                fontSize: "16px", color: "#ffcf75", fontStyle: "bold",
+            }).setOrigin(0.5);
+
+            const spacing = 140;
+            const firstX = x - (unlocks.length - 1) * spacing / 2;
+            for (let i = 0; i < unlocks.length; i++) {
+                const [type, defender] = unlocks[i];
+                this.showDefenderCard(firstX + i * spacing, y + 27, type, defender.name);
+            }
+        }
+
         // Button background
         const button = this.add.rectangle(
             x,
-            y + 85,
+            buttonY,
             240,
             60,
             0x0077aa,
@@ -63,7 +82,7 @@ export class LevelComplete extends Phaser.Scene {
         button.setInteractive({ useHandCursor: true });
 
         // Button text
-        this.add.text(x, y + 85, isFinalLevel ? "MAIN MENU" : "NEXT LEVEL", {
+        this.add.text(x, buttonY, isFinalLevel ? "MAIN MENU" : "NEXT LEVEL", {
             fontSize: "26px",
             color: "#ffffff",
             fontStyle: "bold",
@@ -81,6 +100,18 @@ export class LevelComplete extends Phaser.Scene {
         button.on("pointerdown", () => {
             this.continueGame(isFinalLevel);
         });
+    }
+
+    private showDefenderCard(x: number, y: number, type: string, name: string): void {
+        this.add.rectangle(x, y, 132, 100, 0x142535).setStrokeStyle(1, 0x94764e);
+
+        const frame = this.textures.get(type).has("0") ? 0 : undefined;
+        const icon = this.add.image(x, y - 11, type, frame).setDisplaySize(60, 60);
+        if (type === "scrapper") icon.setFlipX(true);
+
+        this.add.text(x, y + 31, name, {
+            fontSize: "15px", color: "#ffffff",
+        }).setOrigin(0.5);
     }
 
     private continueGame(isFinalLevel: boolean): void {

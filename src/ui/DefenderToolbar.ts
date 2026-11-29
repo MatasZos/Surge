@@ -103,19 +103,14 @@ export class DefenderToolbar {
             .setDepth(11).setInteractive({ useHandCursor: true });
         this.buttons.push(recallBackground);
 
-        const recallIcon = this.scene.add.image(recallX, cardY - 10, "recall")
-            .setDisplaySize(40, 40).setDepth(12)
-            .setInteractive({ useHandCursor: true });
+        this.scene.add.image(recallX, cardY - 14, "recall")
+            .setDisplaySize(34, 34).setDepth(12);
+        this.scene.add.text(recallX, cardY + 17, "Recall", {
+            fontSize: "11px", color: "#ffffff",
+        }).setOrigin(0.5).setDepth(12);
 
-        const selectRecall = () => {
-            this.selectedType = "recall";
-            this.onSelect("recall");
-            this.resetButtons();
-            recallBackground.setFillStyle(this.selectedColor);
-            recallBackground.setStrokeStyle(2, 0x00ff99);
-        };
+        const selectRecall = this.actionClick("recall", recallBackground);
         recallBackground.on("pointerdown", selectRecall);
-        recallIcon.on("pointerdown", selectRecall);
 
         const moveX = recallX + 80;
 
@@ -125,23 +120,34 @@ export class DefenderToolbar {
         this.scene.add.rectangle(moveX, cardY, 66, 72, 0x243348, 0.98)
             .setStrokeStyle(1, 0x0c131e).setDepth(10);
 
-       const moveButton = this.scene.add.rectangle(moveX, cardY, 62, 66, this.normalColor).setStrokeStyle(1, 0x72839a).setDepth(11).setInteractive({useHandCursor:true});
+        const moveButton = this.scene.add.rectangle(moveX, cardY, 62, 66, this.normalColor)
+            .setStrokeStyle(1, 0x72839a).setDepth(11).setInteractive({ useHandCursor: true });
 
         this.buttons.push(moveButton);
 
-       const moveIcon = this.scene.add.image(moveX,cardY -10, "move").setDisplaySize(40,40).setDepth(12).setInteractive({useHandCursor:true});
+        this.scene.add.image(moveX, cardY - 14, "move")
+            .setDisplaySize(34, 34).setDepth(12);
+        this.scene.add.text(moveX, cardY + 16, "Move\n⚡ " + SETTINGS.energy.moveCost, {
+            fontSize: "11px", color: "#ffffff", align: "center",
+        }).setOrigin(0.5).setDepth(12);
 
-        this.scene.add.text(moveX, cardY + 20, "⚡ 50",{fontSize:"11px", color:"#ffffff"}).setOrigin(0.5).setDepth(12);
+        moveButton.on("pointerdown", this.actionClick("move", moveButton));
+    }
 
-        const selectMove = () => { 
-            this.selectedType="move";
-            this.onSelect("move");
+    private actionClick(type: "recall" | "move", button: Phaser.GameObjects.Rectangle) {
+        return (_pointer: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
+            event.stopPropagation();
+            if (this.selectedType === type) {
+                this.scene.events.emit("cancel-defender-action");
+                return;
+            }
+
+            this.selectedType = type;
+            this.onSelect(type);
             this.resetButtons();
-            moveButton.setFillStyle(this.selectedColor);
-            moveButton.setStrokeStyle(2,0x00ff99);
+            button.setFillStyle(this.selectedColor);
+            button.setStrokeStyle(2, 0x00ff99);
         };
-        moveButton.on("pointerdown",selectMove);
-        moveIcon.on("pointerdown", selectMove);
     }
 
     private addButton(x: number, y: number, name: string, type: DefenderType): void {

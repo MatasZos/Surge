@@ -101,7 +101,9 @@ export class DualBarrel extends Defender {
         const projectile = new Projectile(
             this.scene,
             this.x + 25,
-            this.y - 2
+            this.y - 2,
+            0x9cf69d,
+            -3,
         );
 
         //use dual barrel own projectile stats

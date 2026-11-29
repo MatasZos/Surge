@@ -72,6 +72,16 @@ export function setupGameDefenders(
         () => setSelectedDefender(null)
     );
 
+    const cancelAction = () => {
+        const selected = getSelectedDefender();
+        if (selected !== "recall" && selected !== "move") return;
+
+        setSelectedDefender(null);
+        defenderMovement.cancel();
+        upgradeMenu.close();
+        scene.events.emit("clear-selection");
+    };
+
     //cancel recall or move when clicking an empty cell
     const cancelSelection = (pointer: Phaser.Input.Pointer) => {
         const selected = getSelectedDefender();
@@ -98,19 +108,19 @@ export function setupGameDefenders(
                 showNotification("NOT ENOUGH ENERGY");
             }
 
-            setSelectedDefender(null);
-            defenderMovement.cancel();
-            upgradeMenu.close();
-
-            scene.events.emit("clear-selection");
+            cancelAction();
         }
     };
 
     scene.input.on("pointerdown", cancelSelection);
+    scene.input.keyboard?.on("keydown-ESC", cancelAction);
+    scene.events.on("cancel-defender-action", cancelAction);
 
     //remove listener when the scene closes
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
         scene.input.off("pointerdown", cancelSelection);
+        scene.input.keyboard?.off("keydown-ESC", cancelAction);
+        scene.events.off("cancel-defender-action", cancelAction);
     });
 
     return {

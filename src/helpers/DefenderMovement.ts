@@ -23,12 +23,12 @@ export class DefenderMovement {
     // Select a defender to reposition
     public select(defender: Defender): void {
         if (defender.getData("hasMoved") === true) {
+            this.selectedDefender = null;
             this.showNotification("DEFENDER ALREADY MOVED");
             return;
         }
 
         this.selectedDefender = defender;
-        this.showNotification("SELECT AN EMPTY CELL TO MOVE");
     }
 
     // Cancel the current movement selection

@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { GRID_Y } from "../constants.ts";
 import { DEFENDER_DETAILS } from "../config/defenderUnlocks.ts";
 
 export class GameNotifications {
@@ -47,13 +48,13 @@ export class GameNotifications {
     //show an instruction until the player completes it
     private updateTutorialText(message: string): void {
         if (!this.tutorialText) {
-            this.tutorialText = this.scene.add.text(this.scene.scale.width / 2, 165, message,
+            this.tutorialText = this.scene.add.text(this.scene.scale.width / 2, GRID_Y + 26, message,
                 {
-                    fontSize: "22px",
-                    color: "#ffffff",
+                    fontSize: "15px",
+                    color: "#e7f5ff",
                     fontStyle: "bold",
-                    backgroundColor: "#1012ba",
-                    padding: { x: 20, y: 12 },
+                    backgroundColor: "#233c54",
+                    padding: { x: 10, y: 5 },
                     align: "center"
                 }
             ).setOrigin(0.5).setDepth(100).setScrollFactor(0);
@@ -108,16 +109,16 @@ export class GameNotifications {
         // Create the notification banner
         const notification = this.scene.add.text(
             this.scene.scale.width / 2,
-            110,
+            GRID_Y - 2,
             message,
             {
-                fontSize: "26px",
-                color: "#ffffff",
+                fontSize: "14px",
+                color: "#75e6f7",
                 fontStyle: "bold",
-                backgroundColor: "#1012ba",
+                backgroundColor: "#142535",
                 padding: {
-                    x: 25,
-                    y: 15
+                    x: 10,
+                    y: 4
                 },
                 align: "center"
             }

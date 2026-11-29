@@ -9,8 +9,7 @@ export class CryoProjectile extends Projectile {
     readonly slowDurationMs =  SETTINGS.defenders.cryogunner.slowDurationMs;
 
     constructor(scene: Phaser.Scene, x: number, y: number) {
-        super(scene, x, y);
-        this.setTint(0x77ddff);
+        super(scene, x, y, 0x75e7ff, -15);
         this.damage = SETTINGS.defenders.cryogunner.projectileDamage;
         this.speed = SETTINGS.defenders.cryogunner.projectileSpeed;
     }

@@ -24,6 +24,7 @@ import { CollisionSystem } from "../systems/CollisionSystem.ts";
 import { PassiveEnergy } from "../helpers/PassiveEnergy.ts";
 import { DefenderDrag } from "../helpers/DefenderDrag.ts";
 import { DefenderUpgradeMenu } from "../ui/DefenderUpgradeMenu.ts";
+import { DefenderActionHint } from "../ui/DefenderActionHint.ts";
 import { GameNotifications } from "../ui/GameNotifications.ts";
 import { GameUI } from "../ui/GameUI.ts";
 import { DefenderMovement } from "../helpers/DefenderMovement.ts";
@@ -46,6 +47,7 @@ export class GameScene extends Phaser.Scene {
     private defenders: Defender[] = [];
     private defenderDrag!: DefenderDrag;
     private upgradeMenu!: DefenderUpgradeMenu;
+    private defenderActionHint!: DefenderActionHint;
     private stronghold!: Stronghold;
     private collisionSystem!: CollisionSystem;
     private energyManager!: EnergyManager;
@@ -135,10 +137,6 @@ export class GameScene extends Phaser.Scene {
 
                 this.selectedDefender = defender;
 
-                //show recall instructions
-                if (defender === "recall") {
-                    this.showNotification("SELECT A DEFENDER TO RECALL");
-                }
             },
             // Handle defender dragging
             (type: string, pointer: Phaser.Input.Pointer) => {
@@ -163,7 +161,6 @@ export class GameScene extends Phaser.Scene {
                 this.gameUI.updateWaveText();
 
                 this.announceWave(level);
-                this.notifications.showDefenderUnlocks(level);
                 this.notifications.showNewEnemy(level);
             },
             this.projectiles,
@@ -247,6 +244,7 @@ export class GameScene extends Phaser.Scene {
         this.upgradeMenu = systems.upgradeMenu;
         this.defenderPlacement = systems.defenderPlacement;
         this.defenderDrag = systems.defenderDrag;
+        this.defenderActionHint = new DefenderActionHint(this);
     }
 
     private setupCombat(): void {
@@ -383,7 +381,9 @@ export class GameScene extends Phaser.Scene {
 
         this.collisionSystem.update();
         this.bossEncounter.update(delta);
+        this.upgradeMenu.closeIfDefenderGone();
         this.battlefieldView.updateMoveHighlight(this.grid, this.selectedDefender === "move");
+        this.defenderActionHint.update(this.selectedDefender, this.defenderMovement.hasSelection(), this.defenders);
         this.waveProgress.update(this.currentLevel);
 
         //update wave progress bar

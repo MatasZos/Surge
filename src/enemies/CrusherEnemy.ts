@@ -2,6 +2,7 @@
 import Phaser from "phaser";
 import { Enemy } from "./Enemy.ts";
 import { SETTINGS } from "../config/settings.ts";
+import { GRID_Y } from "../constants.ts";
 
 export class CrusherEnemy extends Enemy {
     constructor(scene: Phaser.Scene, x: number, y: number) {
@@ -64,6 +65,10 @@ export class CrusherEnemy extends Enemy {
 
         this.setDisplaySize(170, 136);
         this.setFlipX(true);
+    }
+
+    protected override getHealthBarOffset(): number {
+        return Math.min(super.getHealthBarOffset(), this.y - GRID_Y - 6);
     }
 
     override move(delta: number): void {
