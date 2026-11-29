@@ -61,7 +61,8 @@ export function setupGameDefenders(
                 upgradeMenu.show(defender);
             }
         },
-        isDefenderUnlocked
+        isDefenderUnlocked,
+        showNotification
     );
 
     const defenderDrag = new DefenderDrag(

@@ -134,6 +134,11 @@ export class GameScene extends Phaser.Scene {
                 }
 
                 this.selectedDefender = defender;
+
+                //show recall instructions
+                if (defender === "recall") {
+                    this.showNotification("SELECT A DEFENDER TO RECALL");
+                }
             },
             // Handle defender dragging
             (type: string, pointer: Phaser.Input.Pointer) => {

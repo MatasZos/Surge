@@ -37,7 +37,8 @@ export class DefenderPlacement {
         private lastPlaced: Record<string, number>,
         private updateEnergyText: () => void,
         private openUpgradeMenu: (defender: Defender) => void,
-        private isUnlocked: (type:string) => boolean
+        private isUnlocked: (type:string) => boolean,
+        private showNotification: (message: string) => void
     ) {}
 
 private createDefender(type: DefenderType, x: number, y: number): Defender {
@@ -256,6 +257,8 @@ private createDefender(type: DefenderType, x: number, y: number): Defender {
         if (index !== -1) {
             this.defenders.splice(index, 1);
         }
-        
+
+    //show recall confirmation
+    this.showNotification(`DEFENDER RECALLED (+${refund} ENERGY)`);
     }
 }
