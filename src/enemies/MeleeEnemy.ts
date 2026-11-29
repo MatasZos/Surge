@@ -5,6 +5,7 @@ import { SETTINGS } from "../config/settings.ts";
 
 export class MeleeEnemy extends Enemy {
 
+    // Set up the melee enemy.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -47,6 +48,7 @@ export class MeleeEnemy extends Enemy {
 
     }
 
+    // Play the death effect.
     protected override playDeathEffect(): void{
         const scene = this.scene;
         

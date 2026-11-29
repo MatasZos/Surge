@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 
+// Load the overlord art.
 export function loadOverlordArt(scene: Phaser.Scene): void {
     const folder = "assets/enemies/overlord/";
     scene.load.spritesheet("overlord-golem", folder + "character.png", {
@@ -13,6 +14,7 @@ export function loadOverlordArt(scene: Phaser.Scene): void {
     });
 }
 
+// Create the overlord animations.
 export function createOverlordAnimations(scene: Phaser.Scene): void {
     if (scene.anims.exists("overlord-idle")) return;
 

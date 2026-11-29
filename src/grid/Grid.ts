@@ -6,6 +6,7 @@ export class Grid {
     cols: number;
     cells: Cell[][];
 
+    // Set up the grid.
     constructor(rows: number, cols: number) {
         this.rows = rows;
         this.cols = cols;
@@ -20,10 +21,12 @@ export class Grid {
         }
     }
 
+    // Get the cell.
     getCell(row: number, col: number): Cell {
         return this.cells[row][col];
     }
 
+    // Place the human.
     placeHuman(row: number, col: number, human: Defender): void {
         const cell = this.getCell(row, col);
         if (cell.isEmpty()) {
@@ -31,6 +34,7 @@ export class Grid {
         }
     }
 
+    // Remove the occupant.
     removeOccupant(row: number, col: number): void {
         const cell = this.getCell(row, col);
         cell.clear();

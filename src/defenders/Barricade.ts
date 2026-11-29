@@ -7,6 +7,7 @@ export class Barricade extends Defender {
 
     private repairTimer: Phaser.Time.TimerEvent;
 
+    // Set up the barricade.
     constructor(scene: Phaser.Scene, x: number, y: number) {
         
         super(scene, x, y, "barricade");
@@ -71,6 +72,7 @@ export class Barricade extends Defender {
             loop: true
         });
     }
+    // Upgrade this defender.
     override upgrade(): boolean {
         if (!super.upgrade()) return false;
 
@@ -83,6 +85,7 @@ export class Barricade extends Defender {
         return true;
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount: number): void {
         if (!this.active) return;
 

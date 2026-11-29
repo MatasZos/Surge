@@ -11,6 +11,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
     isAttacking: boolean = false;
     protected entranceEndX: number | null = null;
 
+    // Move this enemy in from the right.
     enterFromRight(endX: number): void {
         this.entranceEndX = endX;
         this.x += this.scene.scale.width - this.getBounds().left + 4;
@@ -19,6 +20,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
     private slowMultiplier = 1;
     private slowedUntil = 0;
 
+    // Slow down the target.
     applySlow(multiplier: number, durationMs: number): void {
     if (!this.active) return;   
 
@@ -43,6 +45,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
     private healthBar: Phaser.GameObjects.Graphics;
     private displayedHealthPercent = 1;
 
+    // Set up the enemy.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -70,6 +73,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         this.updateHealthBar();
     }
 
+    // Apply the level difficulty.
     applyLevelDifficulty(healthMultiplier: number, damageMultiplier: number): void {
             this.maxHealth = Math.max(1, Math.round(this.maxHealth*healthMultiplier));
             this.health = this.maxHealth;
@@ -79,6 +83,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
             this.updateHealthBar();
     }
 
+    // Update the health bar.
     private updateHealthBar() {
         this.healthBar.clear();
 
@@ -118,10 +123,12 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         this.healthBar.strokeRoundedRect(x, y, width, height, 4);
     }
 
+    // Get the position of the health bar.
     protected getHealthBarOffset(): number {
         return this.displayHeight / 2 + 14;
     }
 
+    // Update this object before each frame.
     protected preUpdate(time: number, delta: number): void {
         super.preUpdate(time, delta);
 
@@ -130,6 +137,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         }
     }
 
+    // Reduce health when this object is hit.
     takeDamage(amount: number) {
 
         if (!this.active) return;
@@ -192,6 +200,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         }
     }
 
+    // Play the death effect.
     protected playDeathEffect(): void{
         this.scene.tweens.add({
             targets:this,
@@ -208,6 +217,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         explosion.destroy());
     }
 
+    // Move this object across the battlefield.
     move(delta: number) {
 
         // Stop while attacking
@@ -225,6 +235,7 @@ export class Enemy extends Phaser.GameObjects.Sprite {
         }
         }
 
+    // Clean up this object when it is removed.
     destroy(fromScene?: boolean) {
         if(this.scene?.tweens && this.healthBar){
             this.scene.tweens.killTweensOf(this.healthBar);

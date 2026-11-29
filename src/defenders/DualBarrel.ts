@@ -10,6 +10,7 @@ export class DualBarrel extends Defender {
     private shootTimer: Phaser.Time.TimerEvent;
     private enemies: Enemy[];
 
+    // Set up the dual barrel.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -92,6 +93,7 @@ export class DualBarrel extends Defender {
         });
     }
 
+    // Fire a shot at the target.
     private shoot(soundKey: string) {
         if (!this.active) return;
 
@@ -120,6 +122,7 @@ export class DualBarrel extends Defender {
         }
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount:number):void{
         if(!this.active){
             return;
@@ -144,6 +147,7 @@ export class DualBarrel extends Defender {
 
     
 
+    // Clean up this object when it is removed.
     destroy(fromScene?: boolean) {
         this.shootTimer?.destroy();
         super.destroy(fromScene);

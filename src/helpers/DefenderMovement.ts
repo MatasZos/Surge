@@ -12,6 +12,7 @@ import { GRID_ROWS, GRID_COLS } from "../constants.ts";
 export class DefenderMovement {
     private selectedDefender: Defender | null = null;
 
+    // Set up the defender movement.
     constructor(
         private grid: Grid,
         private defenders: Defender[],

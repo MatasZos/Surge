@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import { loadOverlordArt } from "../boss/OverlordArt.ts";
 
+// Load the enemy assets.
 export function loadEnemyAssets(scene: Phaser.Scene): void {
     // Melee enemy
     const executionerFrames = { frameWidth: 100, frameHeight: 100 };

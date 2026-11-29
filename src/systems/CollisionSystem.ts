@@ -21,6 +21,7 @@ export class CollisionSystem {
     private strongholdCollision: StrongholdCollision;
     private enemyProjectileCollision: EnemyProjectileCollision;
 
+    // Set up the collision system.
     constructor(
         scene: Phaser.Scene,
         grid: Grid,
@@ -53,6 +54,7 @@ export class CollisionSystem {
         });
     }
 
+    // Stop the attack.
     private stopAttack(enemy: Enemy): void {
         const timer = this.attackTimers.get(enemy);
 
@@ -66,6 +68,7 @@ export class CollisionSystem {
         }
     }
 
+    // Update this object each frame.
     update(): void {
         this.projectileCollision.update();
         this.enemyProjectileCollision.update();

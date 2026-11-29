@@ -17,8 +17,10 @@ import { drawPowerStation, drawSubstation } from "./PowerStationArt.ts";
 
 
 export class BattlefieldView {
+    // Set up the battlefield view.
     constructor(private scene: Phaser.Scene) {}
 
+    // Create the stronghold.
     createStronghold(): Stronghold {
         const gridHeight = GRID_ROWS * CELL_HEIGHT;
         const x = GRID_X - 108;
@@ -61,6 +63,7 @@ updateWaveProgressBar(progress: number): void {
     this.progressBar.setScale(progress, 1);
 }
 
+// Create the level indicator.
 createLevelIndicator(level: number): void {
     const x = this.scene.scale.width / 2;
     const y = this.scene.scale.height - 25;
@@ -78,16 +81,19 @@ createLevelIndicator(level: number): void {
     this.levelText.setDepth(22);
 }
 
+// Update the level indicator.
 updateLevelIndicator(level: number): void {
     this.levelText.setText("LEVEL " + level);
 }
 
     
+// Create the background.
 createBackground(): void {
     drawPowerStation(this.scene);
 }
 
 
+    // Draw the grid.
     drawGrid(): void {
         const graphics = this.scene.add.graphics();
         graphics.lineStyle(2, 0x8196ae, 0.65);
@@ -104,6 +110,7 @@ createBackground(): void {
         }
     }
 
+    // Highlight valid grid cells.
     setupGridHighlight(): void {
         const highlight = this.scene.add.rectangle(
             0, 0,
@@ -137,6 +144,7 @@ createBackground(): void {
 
     private moveHighlight?: Phaser.GameObjects.Graphics;
 
+    // Update the move highlight.
     updateMoveHighlight(grid:Grid, moveActive: boolean): void{
         if(!moveActive){
             this.moveHighlight?.setVisible(false);

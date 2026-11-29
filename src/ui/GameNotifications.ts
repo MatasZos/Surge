@@ -10,6 +10,7 @@ export class GameNotifications {
     private tutorialStep = 0;
     private tutorialText?: Phaser.GameObjects.Text;
 
+    // Set up the game notifications.
     constructor(scene: Phaser.Scene) {
         this.scene = scene;
     }
@@ -63,10 +64,12 @@ export class GameNotifications {
         }
     }
 
+    // Show a message for the new wave.
     public announceWave(level: number, wave: number, totalWaves: number): void {
         this.show(`LEVEL ${level} — WAVE ${wave}/${totalWaves}`);
     }
 
+    // Show the defender unlocks.
     public showDefenderUnlocks(level: number): void {
         if (level <= 1) return;
 
@@ -77,6 +80,7 @@ export class GameNotifications {
         }
     }
 
+    // Announce a new enemy type.
     public showNewEnemy(level: number): void {
         if (level === 2) {
             this.show("NEW ENEMY: RANGED ROBOT!");
@@ -87,11 +91,13 @@ export class GameNotifications {
         }
     }
 
+    // Show this item on screen.
     public show(message: string): void {
         this.queue.push(message);
         this.displayNext();
     }
 
+    // Show the next notification.
     private displayNext(): void {
         // Only show one notification at a time
         if (this.showing) {

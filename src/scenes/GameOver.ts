@@ -3,10 +3,12 @@ import { GAME_WIDTH, GAME_HEIGHT } from "../constants.ts";
 import { SoundManager } from "../helpers/SoundManager.ts";
 
 export class GameOver extends Phaser.Scene{
+    // Set up the game over.
     constructor(){
         super("GameOver")
     }
 
+    // Set up the scene and its objects.
     create(){
         //gameplay page layout
         document.body.classList.remove("menu-active")

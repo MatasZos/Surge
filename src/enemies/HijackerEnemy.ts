@@ -10,6 +10,7 @@ export class HijackerEnemy extends Enemy {
 
     onGrabReady?: (hijacker: HijackerEnemy) => void;
 
+    // Set up the hijacker enemy.
     constructor(scene: Phaser.Scene, x: number, y: number, health = SETTINGS.enemies.hijacker.health) {
         // Hijackers do not walk horizontally or deal melee damage.
         super(scene, x, y, "hijacker", health, 0, 0);
@@ -36,6 +37,7 @@ export class HijackerEnemy extends Enemy {
         this.phase = "descending";
     }
 
+    // Run the hijacker's behaviour steps.
     updateHijacker(delta: number): void {
         if (!this.active) return;
 

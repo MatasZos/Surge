@@ -20,6 +20,7 @@ export class OverlordLaser {
     private targetRow = 0;
     private warning?: Phaser.GameObjects.Rectangle;
 
+    // Set up the overlord laser.
     constructor(
         private scene: Phaser.Scene,
         private boss: BossEnemy,
@@ -27,6 +28,7 @@ export class OverlordLaser {
         private grid: Grid
     ) {}
 
+    // Update this object each frame.
     update(delta: number): void {
         if (!this.boss.active) {
             this.warning?.destroy();
@@ -56,6 +58,7 @@ export class OverlordLaser {
         }
     }
 
+    // Start the charging.
     private startCharging(): void {
         this.charging = true;
 
@@ -80,6 +83,7 @@ export class OverlordLaser {
         this.warning.setDepth(20);
     }
 
+    // Fire the attack.
     private fire(): void {
         this.charging = false;
         this.boss.finishLaserCharge();

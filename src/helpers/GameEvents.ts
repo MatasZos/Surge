@@ -4,6 +4,7 @@ import { Projectile } from "../objects/projectile.ts";
 import { EnemyProjectile } from "../objects/EnemyProjectile.ts";
 import { SoundManager } from "./SoundManager.ts";
 
+// Connect the game events.
 export function setupGameEvents(
     scene: Phaser.Scene,
     onNextLevel: (level: number) => void,
@@ -11,14 +12,17 @@ export function setupGameEvents(
     enemyProjectiles: EnemyProjectile[],
     onEnergyCollected: (amount: number, x?: number, y?: number) => void
 ): void {
+    // Add the projectile.
     function addProjectile(projectile: Projectile): void {
         projectiles.push(projectile);
     }
 
+    // Add the enemy projectile.
     function addEnemyProjectile(projectile: EnemyProjectile): void {
         enemyProjectiles.push(projectile);
     }
 
+    // Add collected energy to the total.
     function collectEnergy(amount: number, x?: number, y?: number): void {
         SoundManager.play(scene, "sfx_energy_collect");
         onEnergyCollected(amount, x, y);

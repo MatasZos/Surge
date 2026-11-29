@@ -8,6 +8,7 @@ import { HijackerEnemy } from "../../enemies/HijackerEnemy.ts";
 import { playMeleeAttack } from "./PlayMeleeAttack.ts";
 
 export class StrongholdCollision {
+    // Set up the strongholdcollision.
     constructor(
         private scene: Phaser.Scene,
         private enemies: Enemy[],
@@ -16,6 +17,7 @@ export class StrongholdCollision {
         private stopAttack: (enemy: Enemy) => void
     ) {}
 
+    // Update this object each frame.
     update(): void {
         for (const enemy of this.enemies) {
             if (!enemy.active || enemy.isAttacking) {

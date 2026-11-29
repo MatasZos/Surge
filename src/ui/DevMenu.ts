@@ -3,6 +3,7 @@ import Phaser from "phaser";
 export class DevMenu{
     private panel: Phaser.GameObjects.Container;
 
+    // Set up the dev menu.
     constructor(scene:Phaser.Scene, onSelectLevel: (level:number) => void, onAddEnergy: () => void){
         //dark panel background
         const background = scene.add.rectangle(0,0,360,290,0x172c45);
@@ -65,6 +66,7 @@ export class DevMenu{
         this.panel.setDepth(100);
         this.panel.setVisible(false);
     }
+    // Open or close the test menu.
     public toggle(): void{
         this.panel.setVisible(!this.panel.visible);
     }

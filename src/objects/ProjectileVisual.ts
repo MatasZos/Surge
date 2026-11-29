@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 
+// Create the projectile visual.
 export function createProjectileVisual(scene: Phaser.Scene, color: number, direction: number): Phaser.GameObjects.Graphics {
     const bolt = scene.add.graphics().setDepth(10).setScale(direction, 1);
 

@@ -13,6 +13,7 @@ export class BossEnemy extends Enemy {
     readonly visual: Phaser.GameObjects.Sprite;
     private laserCharging = false;
 
+    // Set up the boss enemy.
     constructor(scene: Phaser.Scene, x: number, y: number) {
         const settings = SETTINGS.enemies.boss;
         super(scene, x, y, "overlord", settings.health, settings.speed, settings.damage);
@@ -26,31 +27,37 @@ export class BossEnemy extends Enemy {
         this.playRestingPose();
     }
 
+    // Get the position of the health bar.
     protected override getHealthBarOffset(): number {
         return 92;
     }
 
+    // Play the shot.
     playShot(): void {
         if (this.laserCharging || this.phases.shieldActive) return;
         this.visual.play("overlord-shot");
     }
 
+    // Play the emp.
     playEMP(): void {
         if (this.laserCharging || this.phases.shieldActive) return;
         this.visual.play("overlord-glow");
     }
 
+    // Start charging the boss laser.
     beginLaserCharge(durationMs: number): void {
         this.laserCharging = true;
         const frameRate = 7000 / Math.max(1, durationMs);
         this.visual.play({ key: "overlord-laser-charge", frameRate });
     }
 
+    // Finish the boss laser attack.
     finishLaserCharge(): void {
         this.laserCharging = false;
         if (this.active) this.playRestingPose();
     }
 
+    // Play the resting pose.
     private playRestingPose(): void {
         if (this.phases.shieldActive) {
             // Hold the final frame of the pack's blocking animation.
@@ -63,6 +70,7 @@ export class BossEnemy extends Enemy {
         }
     }
 
+    // Finish the current animation.
     private finishAnimation(): void {
         if (!this.active) {
             this.deathFinished = true;
@@ -72,11 +80,13 @@ export class BossEnemy extends Enemy {
         }
     }
 
+    // Play the death effect.
     protected override playDeathEffect(): void {
         SoundManager.play(this.scene, "sfx_boss_death");
         this.visual.clearTint().setAlpha(1).play("overlord-defeat");
     }
 
+    // Clean up this object when it is removed.
     override destroy(fromScene?: boolean): void {
         this.visual?.destroy();
         super.destroy(fromScene);
@@ -88,6 +98,7 @@ export class BossEnemy extends Enemy {
         // Stationary boss.
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount: number): void {
         if (!this.active || amount <= 0) return;
 
@@ -114,6 +125,7 @@ export class BossEnemy extends Enemy {
         this.isOverdrive = this.phases.phase >= 3;
     }
 
+    // End the boss shield phase.
     completeShield(): void {
         SoundManager.play(this.scene, "sfx_boss_shield_break");
         this.phases.completeShield();

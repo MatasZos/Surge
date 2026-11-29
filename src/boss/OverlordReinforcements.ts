@@ -17,6 +17,7 @@ export class OverlordReinforcements {
     private pending = 0;
     private spawnTimers: Phaser.Time.TimerEvent[] = [];
 
+    // Set up the overlord reinforcements.
     constructor(
         private scene: Phaser.Scene,
         private boss: BossEnemy,
@@ -25,6 +26,7 @@ export class OverlordReinforcements {
         private stronghold: Stronghold
     ) {}
 
+    // Spawn extra robots during the boss fight.
     spawn(phase: number): void {
         this.clearSpawnTimers();
         this.summonedEnemies = [];
@@ -83,6 +85,7 @@ export class OverlordReinforcements {
 
     }
 
+        // Check if the spawned robots are defeated.
         update(): void {
         if (!this.boss.active || !this.boss.phases.shieldActive) {
             return;
@@ -103,12 +106,14 @@ export class OverlordReinforcements {
         }
     }
 
+    // Clean up this object when it is removed.
     destroy(): void {
         this.clearSpawnTimers();
         this.summonedEnemies = [];
         this.pending = 0;
     }
 
+    // Cancel any remaining spawn timers.
     private clearSpawnTimers(): void {
         for (const timer of this.spawnTimers) {
             timer.remove(false);

@@ -63,6 +63,7 @@ export class GameScene extends Phaser.Scene {
     private notifications!: GameNotifications;
     private bossEncounter!: BossEncounter;
 
+    // Check if a defender is unlocked.
     private isDefenderUnlocked(type: string): boolean {
         if (type === "recall" || type === "move") {
             return true;
@@ -73,18 +74,22 @@ export class GameScene extends Phaser.Scene {
         return requiredLevel !== undefined && this.currentLevel >= requiredLevel;
     }
 
+    // Set up the game scene.
     constructor() {
         super("GameScene");
     }
 
+    // Prepare the starting values.
     init(data: { level?: number }): void {
         this.currentLevel = data.level ?? 1;
     }
 
+    // Load the images and sounds.
     preload(): void {
         loadGameAssets(this);
     }
 
+    // Reset the game state.
     private resetGameState(): void {
         this.enemySpawnTimer = undefined;
         this.energyManager = new EnergyManager();
@@ -101,26 +106,31 @@ export class GameScene extends Phaser.Scene {
         this.bossEncounter?.stop();
     }
 
+    // Update the energy number on screen.
     private updateEnergyText(): void {
         this.gameUI.updateEnergy();
     }
 
+    // Show the notification.
     private showNotification(message: string): void {
         this.notifications.show(message);
     }
 
+    // Show a message for the new wave.
     private announceWave(level: number): void {
         const wave = this.waveManager.getWave();
         const totalWaves = this.waveManager.getMaxWaves();
         this.notifications.announceWave(level, wave, totalWaves);
     }
 
+    // Check if a defender can be selected.
     private canSelectDefender(type: string): boolean {
         if (this.isDefenderUnlocked(type)) return true;
         this.showNotification("DEFENDER LOCKED!");
         return false;
     }
 
+    // Create the game interface.
     private createUI(): void {
         this.gameUI = new GameUI(
             this,
@@ -149,6 +159,7 @@ export class GameScene extends Phaser.Scene {
         );
     }
 
+    // Connect the game events.
     private setupGameEvents(): void {
         setupGameEvents(
             this,
@@ -180,6 +191,7 @@ export class GameScene extends Phaser.Scene {
         );
     }
 
+    // Handle the grid click.
     private handleGridClick(pointer: Phaser.Input.Pointer): void {
         if (this.defenderDrag.isDragging()) return;
 
@@ -208,10 +220,12 @@ export class GameScene extends Phaser.Scene {
         this.upgradeMenu.close();
     }
 
+    // Prepare the hijacker to steal a defender.
     public prepareHijackerSteal(hijacker: HijackerEnemy, target: Defender): void {
         prepareHijackerSteal(hijacker, target, this.defenders, this.grid);
     }
 
+    // Set up the battlefield and grid.
     private setupBattlefield(): void {
         this.battlefieldView = new BattlefieldView(this);
         this.battlefieldView.setupGridHighlight();
@@ -223,6 +237,7 @@ export class GameScene extends Phaser.Scene {
         this.grid = new Grid(GRID_ROWS, GRID_COLS);
     }
 
+    // Set up defenders and the toolbar.
     private setupDefenders(): void {
         const systems = setupGameDefenders(
             this,
@@ -247,6 +262,7 @@ export class GameScene extends Phaser.Scene {
         this.defenderActionHint = new DefenderActionHint(this);
     }
 
+    // Prepare the combat systems.
     private setupCombat(): void {
         this.enemySpawner = new EnemySpawner(
             this,
@@ -268,6 +284,7 @@ export class GameScene extends Phaser.Scene {
         );
     }
 
+    // Set up the game controls.
     private setupInput(): void {
         setupGameInput(
             this,
@@ -277,6 +294,7 @@ export class GameScene extends Phaser.Scene {
         );
     }
 
+    // Set up the scene and its objects.
     create(): void {
         document.body.classList.remove("menu-active");
         this.resetGameState();
@@ -293,11 +311,13 @@ export class GameScene extends Phaser.Scene {
         this.setupGameEvents();
         this.createUI();
         this.stronghold = this.battlefieldView.createStronghold();
+        // End the game if the stronghold is destroyed.
         const onStrongholdDestroyed = () => {
             this.scene.start("GameOver");
         };
         this.events.once("stronghold-destroyed", onStrongholdDestroyed);
 
+        // Add energy using the test menu.
         const onDevAddEnergy = () => {
             this.energyManager.addEnergy(SETTINGS.energy.developerEnergyBonus);
             this.updateEnergyText();
@@ -368,11 +388,13 @@ export class GameScene extends Phaser.Scene {
         this.notifications.showDefenderUnlocks(this.currentLevel);
     }
 
+    // Finish the current level.
     private completeLevel(level: number): void {
         this.scene.launch("LevelComplete", { completedLevel: level });
         this.scene.pause();
     }
 
+    // Update this object each frame.
     update(_time: number, delta: number): void {
         this.gameUI.updateToolbar(this.time.now, this.lastPlaced);
 

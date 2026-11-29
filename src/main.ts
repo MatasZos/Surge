@@ -11,6 +11,7 @@ import { loadWavePlan } from "./config/wavePlan.ts";
 
 import { GAME_WIDTH, GAME_HEIGHT } from "./constants.ts";
 
+// Start the game.
 async function startGame(){
     await loadConfig();
     await loadWavePlan();

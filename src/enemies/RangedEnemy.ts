@@ -11,6 +11,7 @@ export class RangedEnemy extends Enemy {
 
     private shootTimer: Phaser.Time.TimerEvent;
 
+    // Set up the ranged enemy.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -83,6 +84,7 @@ export class RangedEnemy extends Enemy {
         });
     }
 
+    // Move this object across the battlefield.
     move(delta: number) {
         // Check for defenders in shooting range
         const defenderInRange = this.defenders.some(defender =>
@@ -113,6 +115,7 @@ export class RangedEnemy extends Enemy {
         }
     }
 
+    // Play the death effect.
     protected override playDeathEffect(): void{
         const scene = this.scene;
 
@@ -136,6 +139,7 @@ export class RangedEnemy extends Enemy {
         deathSprite.play("wizard-dead");
         this.destroy();
     }
+    // Clean up this object when it is removed.
     destroy(fromScene?: boolean) {
         this.shootTimer?.destroy();
         super.destroy(fromScene);

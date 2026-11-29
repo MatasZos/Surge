@@ -13,6 +13,7 @@ export class Shooter extends Defender {
     private enemies: Enemy[];
     private shotCount = 0;
 
+    // Set up the shooter.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -126,6 +127,7 @@ export class Shooter extends Defender {
         }
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount:number):void{
         if(!this.active){
             return;
@@ -162,6 +164,7 @@ export class Shooter extends Defender {
     }
 
 
+    // Clean up this object when it is removed.
     override destroy(fromScene?: boolean):void {
         this.shootTimer?.destroy();
         super.destroy(fromScene);

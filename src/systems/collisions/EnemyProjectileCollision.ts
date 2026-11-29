@@ -7,6 +7,7 @@ import type { Stronghold } from "../../objects/Stronghold.ts";
 import { removeDefenderFromBoard } from "./RemoveDefenderFromBoard.ts";
 
 export class EnemyProjectileCollision {
+    // Set up the enemy projectile collision.
     constructor(
         private scene: Phaser.Scene,
         private grid: Grid,
@@ -15,6 +16,7 @@ export class EnemyProjectileCollision {
         private enemyProjectiles: EnemyProjectile[],
     ) {}
 
+    // Update this object each frame.
     update(): void {
         for (const projectile of this.enemyProjectiles) {
             if (!projectile.active) continue;
@@ -26,6 +28,7 @@ export class EnemyProjectileCollision {
         }
     }
 
+    // Check the defender hit.
     private checkDefenderHit(projectile: EnemyProjectile): void {
         for (const defender of this.defenders) {
             if (!defender.active || defender instanceof Landmine) continue;
@@ -50,6 +53,7 @@ export class EnemyProjectileCollision {
         }
     }
 
+    // Flash the defender when it takes a hit.
     private flashDefender(defender: Defender): void {
         defender.setTint(0xff0000);
         this.scene.time.delayedCall(150, () => {
@@ -57,6 +61,7 @@ export class EnemyProjectileCollision {
         });
     }
 
+    // Check the stronghold hit.
     private checkStrongholdHit(projectile: EnemyProjectile): void {
         const hit = Phaser.Geom.Intersects.RectangleToRectangle(
             projectile.getBounds(),

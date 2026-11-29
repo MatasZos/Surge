@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { SoundManager } from "../helpers/SoundManager.ts";
 
+// Create the pause button.
 export function createPauseButton(scene: Phaser.Scene): void {
     const pauseButton = scene.add.text(
         90,

@@ -6,8 +6,10 @@ import { BossEnemy } from "../../enemies/BossEnemy.ts";
 import { CryoProjectile } from "../../objects/CryoProjectile.ts";
 
 export class ProjectileCollision {
+    // Set up the projectile collision.
     constructor(private projectiles: Projectile[], private enemies: Enemy[]) {}
 
+    // Update this object each frame.
     update(): void {
         const targets = this.enemies
             .filter((enemy) => enemy.active)
@@ -35,6 +37,7 @@ export class ProjectileCollision {
         }
     }
 
+    // Check whether the projectile hit an enemy.
     private hitsEnemy(projectile: Projectile, enemy: Enemy): boolean {
         if (enemy instanceof BossEnemy) {
             if (enemy.phases.shieldActive) return false;
@@ -48,6 +51,7 @@ export class ProjectileCollision {
         return Phaser.Geom.Intersects.RectangleToRectangle(projectile.getBounds(), enemy.getBounds());
     }
 
+    // Hit another enemy with a chain attack.
     private hitChainTarget(projectile: Projectile, enemy: Enemy): void {
         for (const other of this.enemies) {
             if (!this.isNearbyEnemy(enemy, other, SETTINGS.defenders.shooter.chainRange)) continue;
@@ -65,6 +69,7 @@ export class ProjectileCollision {
         }
     }
 
+    // Apply explosion damage at this position.
     private explodeAt(projectile: Projectile, enemy: Enemy): void {
         for (const other of this.enemies) {
             if (this.isNearbyEnemy(enemy, other, SETTINGS.defenders.dualbarrel.explosionRadius)) {
@@ -77,11 +82,13 @@ export class ProjectileCollision {
         projectile.scene.time.delayedCall(200, () => explosion.destroy());
     }
 
+    // Check whether an enemy is close enough.
     private isNearbyEnemy(enemy: Enemy, other: Enemy, range: number): boolean {
         if (!other.active || other === enemy) return false;
         return Phaser.Math.Distance.Between(enemy.x, enemy.y, other.x, other.y) < range;
     }
 
+    // Apply the cryo effect.
     private applyCryoEffect(projectile: Projectile, enemy: Enemy): void {
         if (!(projectile instanceof CryoProjectile) || !enemy.active || enemy instanceof BossEnemy) {
             return;

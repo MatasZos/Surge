@@ -7,6 +7,7 @@ export class OverlordEffects {
     private previousPhase = 1;
     private previousShield = false;
 
+    // Set up the overlord effects.
     constructor(
         private scene: Phaser.Scene,
         private boss: BossEnemy
@@ -16,6 +17,7 @@ export class OverlordEffects {
         this.update();
     }
 
+    // Update this object each frame.
     update(): void {
         if (!this.boss.active) {
             this.destroy();
@@ -74,6 +76,7 @@ export class OverlordEffects {
         }
     }
 
+    // Clean up this object when it is removed.
     destroy(): void {
         if (this.shield.active) {
             this.shield.destroy();

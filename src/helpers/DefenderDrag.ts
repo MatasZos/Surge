@@ -10,6 +10,7 @@ export class DefenderDrag {
     private dragImage: Phaser.GameObjects.Image | null = null;
     private dragHighlight: Phaser.GameObjects.Rectangle | null = null;
 
+    // Set up the defender drag.
     constructor(
         private scene: Phaser.Scene,
         private grid: Grid,
@@ -17,6 +18,7 @@ export class DefenderDrag {
         private clearSelection: () => void
     ) {}
 
+    // Start the defender drag.
     start(type: string, pointer: Phaser.Input.Pointer): void {
         this.draggedDefender = type;
 
@@ -29,6 +31,7 @@ export class DefenderDrag {
         ).setDepth(3).setVisible(false);
     }
 
+    // Move this object across the battlefield.
     move(pointer: Phaser.Input.Pointer): void {
         if (!this.dragImage || !this.dragHighlight) return;
 
@@ -51,6 +54,7 @@ export class DefenderDrag {
         this.dragHighlight.setVisible(true);
     }
 
+    // Finish the current action.
     finish(pointer: Phaser.Input.Pointer): void {
         if (!this.draggedDefender) return;
 
@@ -65,6 +69,7 @@ export class DefenderDrag {
         this.draggedDefender = null;
     }
 
+    // Check if an item is being dragged.
     isDragging(): boolean {
         return this.draggedDefender !== null;
     }

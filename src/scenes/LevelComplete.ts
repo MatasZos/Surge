@@ -5,14 +5,17 @@ import { SoundManager } from "../helpers/SoundManager.ts";
 export class LevelComplete extends Phaser.Scene {
     private completedLevel = 1;
 
+    // Set up the level complete.
     constructor() {
         super("LevelComplete");
     }
 
+    // Prepare the starting values.
     init(data: { completedLevel?: number }): void {
         this.completedLevel = data.completedLevel ?? 1;
     }
 
+    // Set up the scene and its objects.
     create(): void {
         const x = this.scale.width / 2;
         const y = this.scale.height / 2;
@@ -102,6 +105,7 @@ export class LevelComplete extends Phaser.Scene {
         });
     }
 
+    // Show the defender card.
     private showDefenderCard(x: number, y: number, type: string, name: string): void {
         this.add.rectangle(x, y, 132, 100, 0x142535).setStrokeStyle(1, 0x94764e);
 
@@ -114,6 +118,7 @@ export class LevelComplete extends Phaser.Scene {
         }).setOrigin(0.5);
     }
 
+    // Continue to the next level.
     private continueGame(isFinalLevel: boolean): void {
         if (isFinalLevel) {
             this.scene.stop("GameScene");

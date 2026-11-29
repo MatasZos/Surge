@@ -5,10 +5,12 @@ import { addMenuWeather, loadMenuWeather } from "../helpers/MenuWeather.ts";
 
 export class MainMenu extends Phaser.Scene {
 
+    // Set up the main menu.
     constructor() {
         super("MainMenu");
     }
 
+     // Load the images and sounds.
      preload() {
         loadMenuWeather(this);
         this.load.image(
@@ -23,6 +25,7 @@ export class MainMenu extends Phaser.Scene {
         this.load.image("optionsButton","./assets/mainmenu/options.png");
     }
 
+    // Set up the scene and its objects.
     create() {
         document.body.classList.add("menu-active");
 

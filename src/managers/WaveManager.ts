@@ -30,6 +30,7 @@ export class WaveManager {
         }
     }
 
+    // Get the spawn weight.
     private getSpawnWeight(type: EnemyType): number {
         const plan = this.wavePlan;
         const defaults = SETTINGS.waves;
@@ -88,6 +89,7 @@ export class WaveManager {
         return affordable;
     }
 
+    // Choose the next enemy type to spawn.
     chooseEnemyType(): EnemyType | null {
         const affordable = this.getAffordableTypes();
 
@@ -101,6 +103,7 @@ export class WaveManager {
         return this.chooseByWeight(affordable);
     }
 
+    // Get the first enemy.
     private getFirstEnemy(): EnemyType | null {
         if (this.currentWave !== 1 || this.enemiesSpawned !== 0) return null;
 
@@ -116,6 +119,7 @@ export class WaveManager {
         }
     }
 
+    // Pick an enemy based on its spawn chance.
     private chooseByWeight(affordable: EnemyType[]): EnemyType {
         let totalWeight = 0;
         for (const type of affordable) {
@@ -146,6 +150,7 @@ export class WaveManager {
         this.budgetSpent += this.getEnemyCost(type);
     }
 
+    // Get the remaining budget.
     getRemainingBudget(): number {
         return Math.max(0, this.waveBudget - this.budgetSpent);
     }
@@ -202,6 +207,7 @@ export class WaveManager {
         return budgets[level]?.[wave - 1] ?? 0;
     }
 
+    // Load the wave budget.
     private loadWaveBudget(): void {
         this.budgetSpent = 0;
         this.enemiesSpawned = 0;
@@ -217,33 +223,40 @@ export class WaveManager {
         this.waveBudget = this.getBudgetForWave(this.currentLevel, this.currentWave);
     }
 
+    // Get the spawn interval ms.
     getSpawnIntervalMs(): number {
         if (this.wavePlan) return Math.max(100, this.wavePlan.spawnIntervalMs);
         return Math.max(1000, SETTINGS.waves.enemySpawnIntervalMs);
     }
 
+    // Get the enemies per batch.
     getEnemiesPerBatch(): number {
         if (this.wavePlan) return this.wavePlan.enemiesPerBatch;
         return 1;
     }
 
+    // Move on to the next wave.
     nextWave() {
         this.currentWave++;
         this.loadWaveBudget();
     }
 
+    // Get the wave.
     getWave(): number {
         return this.currentWave;
     }
 
+    // Get the current level.
     getCurrentLevel(): number {
         return this.currentLevel;
     }
 
+    // Get the max waves.
     getMaxWaves(): number {
         return this.maxWaves;
     }
 
+    // Start the level.
     startLevel(level: number): void {
         this.currentLevel = level;
         this.currentWave = 1;
@@ -272,6 +285,7 @@ export class WaveManager {
         this.loadWaveBudget();
     }
 
+    // Restore the starting values.
     reset(): void {
         this.startLevel(1);
     }

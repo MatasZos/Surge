@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import { GAME_WIDTH } from "../constants.ts";
 
+// Load the menu weather.
 export function loadMenuWeather(scene: Phaser.Scene): void {
     scene.load.spritesheet("menu-lightning", "assets/mainmenu/lightning.png", {
         frameWidth: 48,
@@ -12,6 +13,7 @@ export function loadMenuWeather(scene: Phaser.Scene): void {
     });
 }
 
+// Add the menu weather.
 export function addMenuWeather(scene: Phaser.Scene): void {
     if (!scene.anims.exists("menu-lightning-flash")) {
         scene.anims.create({
@@ -47,6 +49,7 @@ export function addMenuWeather(scene: Phaser.Scene): void {
 
     bolt.on("animationcomplete", () => bolt.setVisible(false));
 
+    // Show a brief flash effect.
     function flash(): void {
         bolt.setVisible(true).play("menu-lightning-flash");
     }

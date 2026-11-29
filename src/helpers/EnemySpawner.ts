@@ -13,6 +13,7 @@ import type { EnemyType, WaveManager } from "../managers/WaveManager.ts";
 import type { Stronghold } from "../objects/Stronghold.ts";
 
 export class EnemySpawner {
+    // Set up the enemy spawner.
     constructor(
         private scene: Phaser.Scene,
         private enemies: Enemy[],
@@ -22,6 +23,7 @@ export class EnemySpawner {
         private onHijackerTarget: (hijacker: HijackerEnemy, target: Defender) => void
     ) {}
 
+    // Spawn the enemy.
     spawnEnemy(): boolean {
         const enemyType = this.waveManager.chooseEnemyType();
         if (enemyType === null) return false;
@@ -51,6 +53,7 @@ export class EnemySpawner {
         return true;
     }
 
+    // Create the enemy.
     private createEnemy(type: EnemyType, x: number, y: number): Enemy {
         switch (type) {
             case "melee":
@@ -66,6 +69,7 @@ export class EnemySpawner {
         }
     }
 
+    // Create the hijacker.
     private createHijacker(spawnX: number): HijackerEnemy {
         const targets: Defender[] = [];
         for (const defender of this.defenders) {

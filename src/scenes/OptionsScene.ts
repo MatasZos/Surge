@@ -23,10 +23,12 @@ const enemies: [string, string][] = [
 ];
 
 export class OptionsScene extends Phaser.Scene {
+    // Set up the options scene.
     constructor() {
         super("OptionsScene");
     }
 
+    // Set up the scene and its objects.
     create(): void {
         this.cameras.main.setBackgroundColor("#0d1726");
         this.add.text(72, 57, "OPTIONS", {
@@ -34,6 +36,7 @@ export class OptionsScene extends Phaser.Scene {
         });
 
         const soundButton = this.addButton(1100, 80, "");
+        // Update the sound label.
         const updateSoundLabel = () => {
             soundButton.setText(this.sound.mute ? "SOUND OFF" : "SOUND ON");
         };
@@ -73,6 +76,7 @@ export class OptionsScene extends Phaser.Scene {
         this.drawColumn(932, "ENEMIES", enemies);
     }
 
+    // Draw the column.
     private drawColumn(x: number, title: string, rows: [string, string][]): void {
         this.add.rectangle(x, 142, 396, 595, 0x142335).setOrigin(0)
             .setStrokeStyle(1, 0x3b576e);
@@ -88,6 +92,7 @@ export class OptionsScene extends Phaser.Scene {
         }
     }
 
+    // Add the button.
     private addButton(x: number, y: number, label: string): Phaser.GameObjects.Text {
         const button = this.add.text(x, y, label, {fontSize: "18px", color: "#ffffff", backgroundColor: "#233e55",padding: { x: 16, y: 10 },}).setOrigin(0.5).setInteractive({ useHandCursor: true });
         button.on("pointerover", () => button.setBackgroundColor("#356583"));

@@ -4,6 +4,7 @@ import { Defender } from "../defenders/Defender.ts";
 import { Grid } from "../grid/Grid.ts";
 import { GRID_ROWS } from "../constants.ts";
 
+// Prepare the hijacker to steal a defender.
 export function prepareHijackerSteal(
     hijacker: HijackerEnemy,
     target: Defender,

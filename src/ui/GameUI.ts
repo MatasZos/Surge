@@ -10,6 +10,7 @@ export class GameUI {
     private energyHUD: EnergyHUD;
     public waveText: Phaser.GameObjects.Text;
 
+    // Set up the game ui.
     constructor(
         scene: Phaser.Scene,
         energyManager: EnergyManager,

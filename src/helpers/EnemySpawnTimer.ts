@@ -6,6 +6,7 @@ import type { WaveManager } from "../managers/WaveManager.ts";
 export class EnemySpawnTimer {
     private timer?: Phaser.Time.TimerEvent;
 
+    // Set up the enemy spawn timer.
     constructor(
         private clock: Phaser.Time.Clock,
         private waveManager: WaveManager,
@@ -13,6 +14,7 @@ export class EnemySpawnTimer {
         private canSpawn: () => boolean,
     ) {}
 
+    // Start the enemy spawn timer.
     start(): void {
         this.clock.delayedCall(SETTINGS.waves.firstEnemyDelayMs, () => {
             this.spawnBatch();
@@ -20,6 +22,7 @@ export class EnemySpawnTimer {
         });
     }
 
+    // Update the interval.
     updateInterval(): void {
         if (!this.timer || this.timer.delay === this.waveManager.getSpawnIntervalMs()) {
             return;
@@ -29,6 +32,7 @@ export class EnemySpawnTimer {
         this.startRepeatingTimer();
     }
 
+    // Start the repeating timer.
     private startRepeatingTimer(): void {
         this.timer = this.clock.addEvent({
             delay: this.waveManager.getSpawnIntervalMs(),
@@ -37,6 +41,7 @@ export class EnemySpawnTimer {
         });
     }
 
+    // Spawn the batch.
     private spawnBatch(): void {
         if (!this.canSpawn()) return;
 

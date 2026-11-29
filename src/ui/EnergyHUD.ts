@@ -10,6 +10,7 @@ export class EnergyHUD {
     private pendingPickupEnergy=0;
 
 
+    // Set up the energy hud.
     constructor(
         private scene: Phaser.Scene,
         private energyManager: EnergyManager
@@ -37,10 +38,12 @@ export class EnergyHUD {
         ).setOrigin(0.5).setDepth(20);
     }
 
+    // Show the current energy amount.
     private renderEnergy(): void{
         this.energyText.setText(String(Math.round(this.displayedEnergy.value)));
     }
 
+    // Update this object each frame.
     update(): void {
         this.scene.tweens.killTweensOf(this.displayedEnergy);
 
@@ -82,6 +85,7 @@ export class EnergyHUD {
         });
     }
 
+    // Animate changes to the energy number.
     private animateCounter():void{
         this.scene.tweens.killTweensOf(this.displayedEnergy);
 

@@ -12,6 +12,7 @@ import { playMeleeAttack } from "./PlayMeleeAttack.ts";
 import { removeDefenderFromBoard } from "./RemoveDefenderFromBoard.ts";
 
 export class DefenderCollision {
+    // Set up the defender collision.
     constructor(
         private scene: Phaser.Scene,
         private grid: Grid,
@@ -21,12 +22,14 @@ export class DefenderCollision {
         private stopAttack: (enemy: Enemy) => void,
     ) {}
 
+    // Update this object each frame.
     update(): void {
         this.checkLandmines();
         this.checkScrappers();
         this.checkMeleeAttacks();
     }
 
+    // Check the landmines.
     private checkLandmines(): void {
         for (const defender of [...this.defenders]) {
             if (!(defender instanceof Landmine) || !defender.active) continue;
@@ -42,6 +45,7 @@ export class DefenderCollision {
         }
     }
 
+    // Check the scrappers.
     private checkScrappers(): void {
         for (const defender of this.defenders) {
             if (!(defender instanceof Scrapper) || !defender.active) continue;
@@ -51,6 +55,7 @@ export class DefenderCollision {
         }
     }
 
+    // Check the melee attacks.
     private checkMeleeAttacks(): void {
         for (const enemy of this.enemies) {
             if (!enemy.active || enemy.isAttacking) continue;
@@ -72,6 +77,7 @@ export class DefenderCollision {
         }
     }
 
+    // Start the attack.
     private startAttack(enemy: Enemy, defender: Defender): void {
         enemy.isAttacking = true;
         const frontEdge = defender.x + SETTINGS.combat.meleeStandOffDistance;
@@ -101,6 +107,7 @@ export class DefenderCollision {
         this.attackTimers.set(enemy, timer);
     }
 
+    // Get the attack interval.
     private getAttackInterval(enemy: Enemy): number {
         if (enemy instanceof CrusherEnemy) {
             return Math.max(1, SETTINGS.enemies.crusher.attackIntervalMs);
@@ -108,6 +115,7 @@ export class DefenderCollision {
         return Math.max(1, SETTINGS.enemies.melee.attackIntervalMs);
     }
 
+    // Stop the defeated enemies.
     private stopDefeatedEnemies(): void {
         for (const enemy of this.enemies) {
             if (!enemy.active) this.stopAttack(enemy);

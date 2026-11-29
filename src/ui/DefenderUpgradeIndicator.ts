@@ -7,6 +7,7 @@ export class DefenderUpgradeIndicator {
     private aura: Phaser.GameObjects.Sprite;
     private upgradeHint: Phaser.GameObjects.Text;
 
+    // Set up the defender upgrade indicator.
     constructor(
         private scene: Phaser.Scene,
         private defender: Defender
@@ -76,6 +77,7 @@ export class DefenderUpgradeIndicator {
         this.upgradeHint.setVisible(canAfford);
     }
 
+    // Show this item on screen.
     show(): void {
         if (!this.defender.active) return;
 

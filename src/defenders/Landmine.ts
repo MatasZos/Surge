@@ -9,6 +9,7 @@ export class Landmine extends Defender {
     private armingTimer: Phaser.Time.TimerEvent;
     private indicator: Phaser.GameObjects.Arc;
 
+    // Set up the landmine.
     constructor(scene: Phaser.Scene, x: number, y: number) {
         super(scene, x, y, "landmine");
         this.createAnimations(scene);
@@ -31,6 +32,7 @@ export class Landmine extends Defender {
         });
     }
 
+    // Create the animations.
     private createAnimations(scene: Phaser.Scene): void {
         if (scene.anims.exists("landmine-idle")) return;
 
@@ -57,6 +59,7 @@ export class Landmine extends Defender {
         });
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount: number): void {
         if (!this.active) return;
 
@@ -70,6 +73,7 @@ export class Landmine extends Defender {
         }
     }
 
+    // Play the end animation.
     private playEndAnimation(texture: string, animation: string, firstFrame: number): void {
         const effect = this.scene.add.sprite(this.x, this.y, texture, firstFrame);
         effect.setDisplaySize(this.displayWidth, this.displayHeight);
@@ -78,6 +82,7 @@ export class Landmine extends Defender {
         effect.play(animation);
     }
 
+    // Check if the landmine should explode.
     tryDetonate(enemies: Enemy[]): boolean {
         if (!this.active || !this.armed) return false;
         const triggered = enemies.some(enemy => enemy.active &&
@@ -115,6 +120,7 @@ export class Landmine extends Defender {
         return true;
     }
 
+    // Clean up this object when it is removed.
     override destroy(fromScene?: boolean): void {
         this.armingTimer?.remove(false);
         this.indicator?.destroy();

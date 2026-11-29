@@ -5,6 +5,7 @@ import { SETTINGS } from "../config/settings.ts";
 import { GRID_Y } from "../constants.ts";
 
 export class CrusherEnemy extends Enemy {
+    // Set up the crusher enemy.
     constructor(scene: Phaser.Scene, x: number, y: number) {
         super(
             scene, x, y, "crusherEnemy",
@@ -67,10 +68,12 @@ export class CrusherEnemy extends Enemy {
         this.setFlipX(true);
     }
 
+    // Get the position of the health bar.
     protected override getHealthBarOffset(): number {
         return Math.min(super.getHealthBarOffset(), this.y - GRID_Y - 6);
     }
 
+    // Move this object across the battlefield.
     override move(delta: number): void {
         if (this.anims.isPlaying) {
             const animation = this.anims.currentAnim?.key;
@@ -88,6 +91,7 @@ export class CrusherEnemy extends Enemy {
         super.move(delta);
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount: number): void {
         super.takeDamage(amount);
         if (!this.active || amount <= 0) return;
@@ -95,6 +99,7 @@ export class CrusherEnemy extends Enemy {
         this.play("crusher-hurt", true);
     }
 
+    // Play the death effect.
     protected override playDeathEffect(): void {
         const deathSprite = this.scene.add.sprite(this.x, this.y, "crusher-dead-sheet", 0);
         deathSprite.setDisplaySize(this.displayWidth, this.displayHeight);

@@ -4,6 +4,7 @@ import { loadEnemyAssets } from "../assets/EnemyAssets.ts";
 import { loadAudioAssets } from "../assets/AudioAssets.ts";
 import { loadPowerStation } from "./PowerStationArt.ts";
 
+// Load the game assets.
 export function loadGameAssets(scene: Phaser.Scene): void {
     loadDefenderAssets(scene);
     loadEnemyAssets(scene);

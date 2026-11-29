@@ -2,6 +2,7 @@ import { SETTINGS } from "./settings.ts";
 
 const CONFIG_FILE = "config/gameplay.csv";
 
+// Load the config.
 export async function loadConfig(): Promise<void> {
     let text: string;
 
@@ -25,6 +26,7 @@ export async function loadConfig(): Promise<void> {
     }
 }
 
+// Apply the setting.
 function applySetting(name: string, value: number): void {
     const path = name.split(".");
     const key = toCamelCase(path.pop() ?? "");
@@ -41,6 +43,7 @@ function applySetting(name: string, value: number): void {
     group[key] = value;
 }
 
+// Find the settings group.
 function findSettingsGroup(path: string[]): Record<string, unknown> | undefined {
     let group: Record<string, unknown> = SETTINGS;
 
@@ -53,6 +56,7 @@ function findSettingsGroup(path: string[]): Record<string, unknown> | undefined 
     return group;
 }
 
+// Convert the text to camel case.
 function toCamelCase(word: string): string {
     return word.replace(/_([a-z0-9])/g, (_match, letter: string) => letter.toUpperCase());
 }

@@ -9,6 +9,7 @@ export class Generator extends Defender {
   //keep track of energy pickups belonging to this generator
   private energyPickups: Phaser.GameObjects.Image[] = [];
 
+  // Set up the generator.
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y, "generator");
 
@@ -49,6 +50,7 @@ export class Generator extends Defender {
     });
   }
 
+  // Start the production timer.
   private startProductionTimer() {
     // Remove the old timer
     this.energyTimer?.remove();
@@ -68,6 +70,7 @@ export class Generator extends Defender {
     });
     }
 
+    // Upgrade this defender.
     override upgrade(): boolean {
     // Check if upgrade was successful
     if (!super.upgrade()) {
@@ -82,6 +85,7 @@ export class Generator extends Defender {
     return true;
     }
 
+    // Create energy for the player.
     private generateEnergy() {
         if (!this.active) return;
 
@@ -132,6 +136,7 @@ export class Generator extends Defender {
     });
   }
 
+  // Reduce health when this object is hit.
   override takeDamage(amount:number): void{
     if(!this.active){
         return;
@@ -157,6 +162,7 @@ export class Generator extends Defender {
     deathSprite.play("generator-dead");
   }
 
+  // Clean up this object when it is removed.
   destroy(fromScene?: boolean) {
     if (this.energyTimer) {
       this.energyTimer.remove();

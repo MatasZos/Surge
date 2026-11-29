@@ -28,6 +28,7 @@ export class DefenderPlacement {
     //check if a generator has been placed for tutorieal
     private generatorPlaced = false;    
 
+    // Set up the defender placement.
     constructor(
         private scene: Phaser.Scene,
         private grid: Grid,
@@ -41,6 +42,7 @@ export class DefenderPlacement {
         private showNotification: (message: string) => void
     ) {}
 
+// Create the defender.
 private createDefender(type: DefenderType, x: number, y: number): Defender {
     switch (type) {
         case "scrapper":
@@ -60,6 +62,7 @@ private createDefender(type: DefenderType, x: number, y: number): Defender {
     }
 }
 
+        // Show the warning.
         private showWarning(message: string): void {
         const warning = this.scene.add.text(
             this.scene.scale.width / 2,
@@ -86,6 +89,7 @@ private createDefender(type: DefenderType, x: number, y: number): Defender {
         });
     }
 
+    // Place a defender on the grid.
     place(pointer: Phaser.Input.Pointer, selectedDefender: string | null): void {
         const { row, col } = getGridPosition(pointer.x, pointer.y);
 
@@ -203,6 +207,7 @@ private createDefender(type: DefenderType, x: number, y: number): Defender {
         this.scene.events.emit("defender-placed", type);
     }
 
+    // Flash a grid cell to show invalid placement.
     private flashGridCell(row: number, col: number, color: number): void {
         const { x, y } = getCellCenter(row, col);
 
@@ -226,6 +231,7 @@ private createDefender(type: DefenderType, x: number, y: number): Defender {
         });
     }
 
+    // Remove a defender and return its energy.
     recall(pointer: Phaser.Input.Pointer): void {
 
         const { row, col } = getGridPosition(pointer.x, pointer.y);

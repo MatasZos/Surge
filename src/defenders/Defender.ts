@@ -19,6 +19,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
     private upgradeIndicator: DefenderUpgradeIndicator;
     private energyManager?: EnergyManager;
     
+    // Set up the defender.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -40,6 +41,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         this.upgradeIndicator = new DefenderUpgradeIndicator(scene, this);
     }
 
+    // Set the defender health.
     protected setDefenderHealth(health: number) {
         this.health = health;
         this.maxHealth = health;
@@ -55,6 +57,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         this.updateHealthBar();
     }
 
+    // Increase the maximum health.
     protected increaseMaxHealth(multiplier: number): void {
         const extraHealth = this.maxHealth * (multiplier - 1);
 
@@ -63,6 +66,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         this.updateHealthBar();
     }
 
+   // Upgrade this defender.
    upgrade(): boolean {
         if (!this.canUpgrade()) return false;
 
@@ -80,6 +84,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         this.energyManager = energyManager;
     }
 
+    // Get the upgrade cost.
     getUpgradeCost(): number | undefined {
         const type = this.getData("defenderType") as keyof typeof SETTINGS.defenders;
         const config = SETTINGS.defenders[type];
@@ -100,6 +105,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         this.upgradeIndicator.updateUpgradeHint(affordable);
     }
 
+    // Check if this defender can be upgraded.
     canUpgrade(): boolean {
         return this.active && this.upgradeLevel < 3;
     }
@@ -115,6 +121,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
 
     }
 
+    // Update the health bar.
     private updateHealthBar() {
         this.healthBar.clear();
 
@@ -155,6 +162,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         this.healthBar.strokeRoundedRect(x, y, width, height, 4);
     }
 
+    // Update this object before each frame.
     protected preUpdate(time: number, delta: number): void {
         super.preUpdate(time, delta);
 
@@ -164,6 +172,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         }
     }
 
+    // Check if an enemy is in the same row.
     protected hasEnemyInRow(enemies: Enemy[]): boolean {
         return enemies.some(enemy => {
             if (!enemy.active || enemy.x <= this.x) {
@@ -180,6 +189,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
             return Math.abs(enemy.y - this.y) < SETTINGS.combat.defenderTargetLaneTolerance;
         });
     }
+    // Reduce health when this object is hit.
     takeDamage(amount: number) {
 
         if (!this.active) return;
@@ -224,6 +234,7 @@ export class Defender extends Phaser.GameObjects.Sprite {
         }
     }
 
+    // Clean up this object when it is removed.
     destroy(fromScene?: boolean) {
 
         if (this.healthBar?.active) {

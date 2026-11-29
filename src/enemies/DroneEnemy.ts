@@ -8,6 +8,7 @@ export class DroneEnemy extends Enemy {
 
     private hasEngineSound = false;
 
+    // Set up the drone enemy.
     constructor(scene: Phaser.Scene, x: number, y: number) {
         super(
             scene, x, y, "drone",
@@ -33,6 +34,7 @@ export class DroneEnemy extends Enemy {
         this.hasEngineSound = SoundManager.acquireLoop(scene, "sfx_drone_engine");
     }
 
+    // Clean up this object when it is removed.
     destroy(fromScene?: boolean) {
         // Stop engine sound when drone is removed
         if (this.hasEngineSound) {

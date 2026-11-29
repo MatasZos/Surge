@@ -4,12 +4,14 @@ import { EnergyManager } from "../managers/EnergyManager.ts";
 
 export class PassiveEnergy {
 
+    // Set up the passive energy.
     constructor(
         private scene: Phaser.Scene,
         private energyManager: EnergyManager,
         private updateEnergyText: () => void
     ) {}
 
+    // Start the passive energy.
     start(): void {
         this.scene.time.addEvent({
             delay: SETTINGS.energy.passiveEnergyIntervalMs,

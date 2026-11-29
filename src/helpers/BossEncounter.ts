@@ -30,6 +30,7 @@ export class BossEncounter {
     private effects?: OverlordEffects;
     private music?: BossMusic;
 
+    // Set up the boss encounter.
     constructor(
         private scene: Phaser.Scene,
         private enemies: Enemy[],

@@ -23,6 +23,7 @@ export class DefenderToolbar {
     private costTexts: Partial<Record<DefenderType, Phaser.GameObjects.Text>> = {};
     private lockedTexts: Partial<Record<DefenderType, Phaser.GameObjects.Text>> = {};
 
+    // Set up the defender toolbar.
     constructor(
         private scene: Phaser.Scene,
         private onSelect: (defender: string) => void,
@@ -48,6 +49,7 @@ export class DefenderToolbar {
         this.resetButtons();
     }
 
+    // Reset the buttons.
     private resetButtons(): void {
         for (const button of this.buttons) {
             button.setFillStyle(this.normalColor);
@@ -57,6 +59,7 @@ export class DefenderToolbar {
         this.updateUnlocks(this.currentLevel);
     }
 
+    // Draw the toolbar.
     private drawToolbar(): void {
         // Industrial metal frame around the defender cards.
         const startX = 384;
@@ -91,6 +94,7 @@ export class DefenderToolbar {
         this.addActionButton(355, actionY, "move", "Move\n⚡ " + SETTINGS.energy.moveCost);
     }
 
+    // Add the action button.
     private addActionButton(x: number, y: number, type: "recall" | "move", label: string): void {
         this.scene.add.rectangle(x, y, 102, 52, 0x101b2a)
             .setStrokeStyle(3, 0x647589).setDepth(9);
@@ -108,6 +112,7 @@ export class DefenderToolbar {
     }
 
 
+    // Handle a click on an action button.
     private actionClick(type: "recall" | "move", button: Phaser.GameObjects.Rectangle) {
         return (_pointer: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
             event.stopPropagation();
@@ -124,6 +129,7 @@ export class DefenderToolbar {
         };
     }
 
+    // Add the button.
     private addButton(x: number, y: number, name: string, type: DefenderType): void {
         const button = this.scene.add.rectangle(x, y, 128, 106, this.normalColor)
             .setStrokeStyle(1, 0x72839a).setDepth(11).setInteractive({ useHandCursor: true });
@@ -244,6 +250,7 @@ export class DefenderToolbar {
     }
 
 
+    // Update the unlocks.
     updateUnlocks(level:number): void{
         this.currentLevel = level;
 
@@ -278,6 +285,7 @@ export class DefenderToolbar {
         }
     }
 
+    // Update the affordability.
     updateAffordability():void{
         for(const type of TYPES){
             //level locked defenders keep their exising locked status appearance
@@ -302,6 +310,7 @@ export class DefenderToolbar {
         }
     }
 
+    // Update the cooldowns.
     updateCooldowns(now: number, lastPlaced: Record<string, number>): void {
         for (const type of TYPES) {
             const last = lastPlaced[type];

@@ -5,6 +5,7 @@ export class DefenderActionHint {
     private hint: Phaser.GameObjects.Text;
     private movedBadges = new Map<Defender, Phaser.GameObjects.Text>();
 
+    // Set up the defender action hint.
     constructor(private scene: Phaser.Scene) {
         this.hint = scene.add.text(scene.scale.width - 18, scene.scale.height - 25, "", {
             fontSize: "13px",
@@ -14,6 +15,7 @@ export class DefenderActionHint {
         }).setOrigin(1, 0.5).setDepth(25).setVisible(false);
     }
 
+    // Update this object each frame.
     update(action: string | null, hasMoveTarget: boolean, defenders: Defender[]): void {
         const moving = action === "move";
         let message = "";

@@ -17,6 +17,7 @@ export class Stronghold extends Phaser.GameObjects.Sprite {
     private healthText: Phaser.GameObjects.Text;
     private healthLabel: Phaser.GameObjects.Text;
 
+    // Set up the stronghold.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -56,6 +57,7 @@ export class Stronghold extends Phaser.GameObjects.Sprite {
         this.updateHealthBar();
     }
 
+    // Update the health bar.
     private updateHealthBar() {
         const ratio = this.maxHealth > 0
             ? Phaser.Math.Clamp(this.health / this.maxHealth, 0, 1)
@@ -81,6 +83,7 @@ export class Stronghold extends Phaser.GameObjects.Sprite {
         );
     }
 
+    // Reduce health when this object is hit.
     takeDamage(amount: number) {
         if (this.health <= 0) {
             return;
@@ -104,6 +107,7 @@ export class Stronghold extends Phaser.GameObjects.Sprite {
         }
     }
 
+    // Clean up this object when it is removed.
     destroy(fromScene?: boolean) {
         this.healthFrame?.destroy();
         this.healthBar?.destroy();

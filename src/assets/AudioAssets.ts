@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 
+// Load the audio assets.
 export function loadAudioAssets(scene: Phaser.Scene): void {
     // Music
     scene.load.audio("backgroundMusic", "assets/sounds/backgroundMusic.m4a");

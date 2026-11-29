@@ -4,8 +4,10 @@ import { SoundManager } from "./SoundManager.ts";
 
 export class EnergyDrops {
 
+    // Set up the energy drops.
     constructor(private scene: Phaser.Scene) {}
 
+    // Set up this part of the game.
     setup(): void {
         this.scene.events.on("enemy-killed", this.dropEnergy, this);
 
@@ -17,6 +19,7 @@ export class EnergyDrops {
         );
     }
 
+    // Drop energy onto the battlefield.
     private dropEnergy(x: number, y: number): void {
 
         // Chance to drop energy from CSV

@@ -12,6 +12,7 @@ export function getCellCenter(row: number, col: number): { x: number; y: number 
     return { x, y };
 }
 
+// Get the middle of a grid row.
 export function getRowCenterY(row: number): number {
     return GRID_Y + row * CELL_HEIGHT + CELL_HEIGHT / 2;
 }

@@ -3,10 +3,12 @@ import { SoundManager } from "../helpers/SoundManager.ts";
 
 export class PauseScene extends Phaser.Scene {
 
+    // Set up the pause scene.
     constructor() {
         super("PauseScene");
     }
 
+    // Set up the scene and its objects.
     create(): void {
         const x = this.scale.width / 2;
         const y = this.scale.height / 2;

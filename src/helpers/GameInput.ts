@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { DevMenu } from "../ui/DevMenu.ts";
 
+// Set up the player controls.
 export function setupGameInput(
     scene: Phaser.Scene,
     onGridClick: (pointer: Phaser.Input.Pointer) => void,
@@ -13,10 +14,12 @@ export function setupGameInput(
      () => {scene.events.emit("dev-add-energy");} //add energy in dev menuy
     );
 
+    // Toggle the dev menu.
     const toggleDevMenu = () => {
         devMenu.toggle();
     };
 
+    // Handle a click on the battlefield.
     const handlePointerDown = (pointer: Phaser.Input.Pointer) => {
         devMenu.closeIfOutside(pointer);
         onGridClick(pointer);

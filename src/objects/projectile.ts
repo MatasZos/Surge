@@ -11,6 +11,7 @@ export class Projectile extends Phaser.GameObjects.Sprite {
     explosiveShot = false;
     private bolt: Phaser.GameObjects.Graphics;
 
+    // Set up the projectile.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -32,6 +33,7 @@ export class Projectile extends Phaser.GameObjects.Sprite {
         scene.events.emit("projectile-created",this);
     }
 
+    // Move this object across the battlefield.
     move(delta: number) {
 
         // Move from left to right
@@ -43,6 +45,7 @@ export class Projectile extends Phaser.GameObjects.Sprite {
         }
     }
 
+    // Clean up this object when it is removed.
     override destroy(fromScene?: boolean): void {
         this.bolt?.destroy();
         super.destroy(fromScene);

@@ -10,6 +10,7 @@ export class CryoGunner extends Defender {
     private shootTimer: Phaser.Time.TimerEvent;
     private shotCount = 0;
 
+    // Set up the cryo gunner.
     constructor(
         scene: Phaser.Scene,
         x: number,
@@ -80,6 +81,7 @@ export class CryoGunner extends Defender {
         });
     }
 
+    // Fire a shot at the target.
     private shoot(): void {
         if(!this.anims.isPlaying || this.anims.currentAnim?.key !== "cryogunner-hurt"){
             this.play("cryogunner-shoot",true)
@@ -105,6 +107,7 @@ export class CryoGunner extends Defender {
         }
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount:number): void{
         if(!this.active) return;
         super.takeDamage(amount);
@@ -113,6 +116,7 @@ export class CryoGunner extends Defender {
         }
     }
 
+    // Clean up this object when it is removed.
     destroy(fromScene?: boolean): void {
         this.shootTimer?.remove();
         super.destroy(fromScene);

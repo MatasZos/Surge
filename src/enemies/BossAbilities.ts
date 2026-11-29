@@ -15,6 +15,7 @@ export class BossAbilities {
     private empTimer = 0;
     private laser: OverlordLaser;
 
+   // Set up the boss abilities.
    constructor(
         private scene: Phaser.Scene,
         private boss: BossEnemy,
@@ -25,6 +26,7 @@ export class BossAbilities {
         this.laser = new OverlordLaser(scene, boss, defenders, grid);
     }
 
+    // Update this object each frame.
     update(delta: number): void {
         if (!this.boss.active || this.boss.health <= 0) return;
 
@@ -45,6 +47,7 @@ export class BossAbilities {
         }
     }
 
+    // Fire a shot at the target.
     private shoot(): void {
         
         // Play Overlord cannon sound
@@ -66,6 +69,7 @@ export class BossAbilities {
         projectile.useOverlordArm();
     }
 
+    // Get the attack interval.
     private getAttackInterval(): number {
         switch (this.boss.phases.phase) {
             case 2: return SETTINGS.enemies.boss.phase2AttackIntervalMs;
@@ -75,6 +79,7 @@ export class BossAbilities {
         }
     }
 
+    // Get the attack damage.
     private getAttackDamage(): number {
         switch (this.boss.phases.phase) {
             case 2: return SETTINGS.enemies.boss.phase2AttackDamage;

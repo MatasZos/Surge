@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import { CELL_HEIGHT, CELL_WIDTH, GAME_HEIGHT, GAME_WIDTH, GRID_COLS, GRID_ROWS, GRID_X, GRID_Y } from "../constants.ts";
 
+// Load the power station.
 export function loadPowerStation(scene: Phaser.Scene): void {
     const folder = "assets/power-station/";
 
@@ -23,6 +24,7 @@ export function loadPowerStation(scene: Phaser.Scene): void {
     scene.load.image("substation-switchgear", folder + "switchgear.png");
 }
 
+// Draw the substation.
 export function drawSubstation(scene: Phaser.Scene): void {
     const x = GRID_X - 126;
     const top = GRID_Y;
@@ -81,6 +83,7 @@ export function drawSubstation(scene: Phaser.Scene): void {
     scene.add.tileSprite(casingX, top + height - 10, casingWidth - 5, 17, "substation-tiles", 56).setDepth(8);
 }
 
+// Draw the power station.
 export function drawPowerStation(scene: Phaser.Scene): void {
     for (let layer = 1; layer <= 5; layer++) {
         scene.add.image(GAME_WIDTH / 2, GAME_HEIGHT / 2, "station-night-" + layer).setDisplaySize(GAME_WIDTH, GAME_HEIGHT).setTint(0x8a9fbe).setDepth(-20 + layer);}

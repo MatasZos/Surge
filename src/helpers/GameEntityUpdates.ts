@@ -3,6 +3,7 @@ import { HijackerEnemy } from "../enemies/HijackerEnemy.ts";
 import { Projectile } from "../objects/projectile.ts";
 import { EnemyProjectile } from "../objects/EnemyProjectile.ts";
 
+// Update the enemies.
 export function updateEnemies(
     enemies: Enemy[],
     delta: number
@@ -18,6 +19,7 @@ export function updateEnemies(
     }
 }
 
+// Update the projectiles.
 export function updateProjectiles(
     projectiles: Projectile[],
     enemyProjectiles: EnemyProjectile[],

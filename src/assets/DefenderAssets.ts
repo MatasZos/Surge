@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 
+// Load the defender assets.
 export function loadDefenderAssets(scene: Phaser.Scene): void {
     // Shooter
     const shooterFrames = { frameWidth: 68, frameHeight: 72 };

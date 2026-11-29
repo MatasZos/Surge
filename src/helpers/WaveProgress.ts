@@ -5,6 +5,7 @@ import type { BossEncounter } from "./BossEncounter.ts";
 import type { WaveIntermission } from "./WaveIntermission.ts";
 
 export class WaveProgress {
+    // Set up the wave progress.
     constructor(
         private waveManager: WaveManager,
         private intermission: WaveIntermission,
@@ -14,6 +15,7 @@ export class WaveProgress {
         private completeLevel: (level: number) => void,
     ) {}
 
+    // Update this object each frame.
     update(level: number): void {
         if (this.boss.isActive()) {
             if (this.boss.isDefeated()) {

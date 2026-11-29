@@ -9,6 +9,7 @@ export class DefenderUpgradeMenu {
     private menu: Phaser.GameObjects.Container | null = null;
     private defender: Defender | null = null;
 
+    // Set up the defender upgrade menu.
     constructor(
         private scene: Phaser.Scene,
         private energyManager: EnergyManager,
@@ -16,6 +17,7 @@ export class DefenderUpgradeMenu {
     ) {
         const closeOnEscape = () => this.close();
         const canvas = scene.game.canvas;
+        // Close the on outside click.
         const closeOnOutsideClick = (event: PointerEvent) => {
             if (!this.menu) return;
             const x = scene.scale.transformX(event.pageX);
@@ -35,6 +37,7 @@ export class DefenderUpgradeMenu {
         });
     }
 
+    // Show this item on screen.
     show(defender: Defender): void {
         this.close();
         if (!defender.active) return;
@@ -106,6 +109,7 @@ export class DefenderUpgradeMenu {
             .setDepth(200);
     }
 
+    // Buy an upgrade for this defender.
     private buyUpgrade(
         defender: Defender,
         cost: number | undefined,
@@ -131,16 +135,19 @@ export class DefenderUpgradeMenu {
         this.close();
     }
 
+    // Check if the pointer is inside the menu.
     isPointerInside(pointer: Phaser.Input.Pointer): boolean {
         return this.menu?.getBounds().contains(pointer.x, pointer.y) ?? false;
     }
 
+    // Close the menu if its defender is gone.
     closeIfDefenderGone(): void {
         if (this.defender && !this.defender.active) {
             this.close();
         }
     }
 
+    // Close this menu.
     close(): void {
         this.menu?.destroy();
         this.menu = null;

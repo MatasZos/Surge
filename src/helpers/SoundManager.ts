@@ -111,6 +111,7 @@ export class SoundManager {
 
     };
 
+    // Play this sound or effect.
     static play(scene: Phaser.Scene, key: string): void {
         if (this.muted || !scene.cache.audio.exists(key)) return;
 
@@ -200,11 +201,13 @@ static acquireLoop(scene: Phaser.Scene, key: string): boolean {
         }
     }
 
+    // Set the volume.
     static setVolume(volume: number): void {
         this.volume = Phaser.Math.Clamp(volume, 0, 1);
         this.updateLoopVolumes();
     }
 
+    // Turn sound muting on or off.
     static setMuted(muted: boolean): void {
         this.muted = muted;
         this.updateLoopVolumes();

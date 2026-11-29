@@ -5,12 +5,13 @@ import { CrusherEnemy } from "../enemies/CrusherEnemy.ts";
 import { SETTINGS } from "../config/settings.ts";
 import { SoundManager } from "../helpers/SoundManager.ts";
 
-/** Chomper-inspired close-range defender. */
+// A close-range defender inspired by the Chomper.
 export class Scrapper extends Defender {
     private recovering = false;
     private recoveryTimer?: Phaser.Time.TimerEvent;
     private statusIndicator: Phaser.GameObjects.Arc;
 
+    // Set up the scrapper.
     constructor(scene: Phaser.Scene, x: number, y: number) {
         super(scene, x, y, "scrapper");
         this.createAnimations(scene);
@@ -24,6 +25,7 @@ export class Scrapper extends Defender {
         this.statusIndicator = scene.add.circle(x, y - 43, 5, 0x24f59c).setDepth(5);
     }
 
+    // Create the animations.
     private createAnimations(scene: Phaser.Scene): void {
         if (scene.anims.exists("scrapper-idle")) return;
 
@@ -50,6 +52,7 @@ export class Scrapper extends Defender {
         });
     }
 
+    // Reduce health when this object is hit.
     override takeDamage(amount: number): void {
         if (!this.active) return;
 
@@ -68,6 +71,7 @@ export class Scrapper extends Defender {
         }
     }
 
+    // Bite a nearby enemy if possible.
     tryBite(enemies: Enemy[]): boolean {
         if (!this.active || this.recovering) return false;
 
@@ -124,6 +128,7 @@ export class Scrapper extends Defender {
         return true;
     }
 
+    // Clean up this object when it is removed.
     override destroy(fromScene?: boolean): void {
         this.recoveryTimer?.remove(false);
         this.statusIndicator?.destroy();

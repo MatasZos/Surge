@@ -11,6 +11,7 @@ import { SETTINGS } from "../config/settings.ts";
 import { getGridPosition } from "../grid/GridPosition.ts";
 import { GRID_ROWS, GRID_COLS } from "../constants.ts";
 
+// Connect defender selection and placement.
 export function setupGameDefenders(
     scene: Phaser.Scene,
     grid: Grid,
@@ -55,6 +56,7 @@ export function setupGameDefenders(
 
             if (
                 getSelectedDefender() !== "recall" &&
+                // Get the currently selected defender.
                 getSelectedDefender() !== "move" &&
                 !defenderDrag?.isDragging()
             ) {
@@ -72,6 +74,7 @@ export function setupGameDefenders(
         () => setSelectedDefender(null)
     );
 
+    // Cancel the current player action.
     const cancelAction = () => {
         const selected = getSelectedDefender();
         if (selected !== "recall" && selected !== "move") return;

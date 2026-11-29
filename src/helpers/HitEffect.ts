@@ -2,6 +2,7 @@ import Phaser from "phaser";
 
 export class HitEffect {
 
+    // Play this sound or effect.
     static play(
         scene: Phaser.Scene,
         x: number,

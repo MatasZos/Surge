@@ -14,6 +14,7 @@ export class WaveIntermission {
 
     private earlyWaveButton: Phaser.GameObjects.Text;
 
+    // Set up the wave intermission.
     constructor(
         private scene: Phaser.Scene,
         private waveText: Phaser.GameObjects.Text,
@@ -96,6 +97,7 @@ export class WaveIntermission {
         this.startCountdown(durationMs, bossNext, this.waveManager.getWave());
     }
 
+    // Start the countdown.
     private startCountdown(durationMs: number, bossNext: boolean, completedWave: number): void {
         let secondsRemaining = Math.ceil(durationMs / 1000);
         this.showCountdown(bossNext, completedWave, secondsRemaining);
@@ -116,6 +118,7 @@ export class WaveIntermission {
         this.endTimer = this.scene.time.delayedCall(durationMs, () => this.finish());
     }
 
+    // Show the countdown.
     private showCountdown(bossNext: boolean, completedWave: number, secondsRemaining: number): void {
         if (bossNext) {
             this.waveText.setText(`BOSS IN ${secondsRemaining}s`);
@@ -162,6 +165,7 @@ export class WaveIntermission {
         this.startNormalWave();
     }
 
+    // Start the wave after the countdown.
     private startNormalWave(): void {
         this.waveManager.nextWave();
         SoundManager.play(this.scene, "sfx_wave_start");

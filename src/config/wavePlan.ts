@@ -13,6 +13,7 @@ export interface WavePlan {
 
 const wavePlans: WavePlan[] = [];
 
+// Load the wave plan.
 export async function loadWavePlan(): Promise<void> {
     wavePlans.length = 0;
 
@@ -71,6 +72,7 @@ export async function loadWavePlan(): Promise<void> {
     }
 }
 
+// Find the wave plan.
 export function findWavePlan(level: number, wave: number): WavePlan | undefined {
     for (const plan of wavePlans) {
         if (plan.level === level && plan.wave === wave) return plan;

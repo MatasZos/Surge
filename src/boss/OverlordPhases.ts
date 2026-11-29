@@ -4,6 +4,7 @@ export class OverlordPhases {
     phase = 1;
     shieldActive = false;
 
+    // Update this object each frame.
     update(health: number, maxHealth: number): boolean {
         if (this.shieldActive || this.phase >= 4) return false;
 
@@ -16,6 +17,7 @@ export class OverlordPhases {
         return true;
     }
 
+    // End the boss shield phase.
     completeShield(): void {
         if (!this.shieldActive) return;
 

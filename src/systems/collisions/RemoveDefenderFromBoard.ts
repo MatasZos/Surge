@@ -1,6 +1,7 @@
 import type { Defender } from "../../defenders/Defender.ts";
 import type { Grid } from "../../grid/Grid.ts";
 
+// Remove the defender from board.
 export function removeDefenderFromBoard(
     grid: Grid,
     defenders: Defender[],

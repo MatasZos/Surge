@@ -4,6 +4,7 @@ import type { Enemy } from "../../enemies/Enemy.ts";
 import { MeleeEnemy } from "../../enemies/MeleeEnemy.ts";
 import { SoundManager } from "../../helpers/SoundManager.ts";
 
+// Play the melee attack.
 export function playMeleeAttack(scene: Phaser.Scene, enemy: Enemy): void {
     if (enemy instanceof CrusherEnemy) {
         SoundManager.play(scene, "sfx_crusher_smash");

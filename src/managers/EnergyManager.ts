@@ -3,6 +3,7 @@ export class EnergyManager {
 
     private energy: number;
 
+    // Set up the energy manager.
     constructor(startingEnergy: number = SETTINGS.energy.startingEnergy) {
         this.energy = startingEnergy;
     }
