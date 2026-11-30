@@ -7,19 +7,19 @@ const defenderRoles: Record<string, string> = {
     shooter: "Fires at enemies in its lane.",
     generator: "Produces energy pickups.",
     barricade: "Blocks ground enemies and absorbs damage.",
-    dualbarrel: "Fires two shots in quick succession.",
+    dualbarrel: "Fires two shots at once.",
     cryogunner: "Slows enemies. At Level 3 it can freeze them.",
     landmine: "Arms first, then explodes when triggered.",
-    scrapper: "Bites nearby enemies and rests between bites.",
+    scrapper: "Bites nearby enemies and takes time to bite again.",
 };
 
 const enemies: [string, string][] = [
     ["Melee", "Walks down a lane and attacks at close range."],
     ["Ranged", "Stops at range and fires projectiles."],
-    ["Crusher", "Moves slowly, takes many hits, and hits hard."],
-    ["Drone", "Flies past defenders and chips away at the Stronghold."],
+    ["Crusher", "Moves slowly, takes many hits, and deals a lot of damage."],
+    ["Drone", "Flies past defenders and attacks the Stronghold."],
     ["Hijacker", "Descends from above and can steal a defender."],
-    ["Overlord", "Final boss. Clear its reinforcements to drop its shield."],
+    ["Overlord", "Final boss. Clear the Boss's reinforcements and take down his shield."],
 ];
 
 export class OptionsScene extends Phaser.Scene {
