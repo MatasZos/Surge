@@ -82,6 +82,20 @@ export class MainMenu extends Phaser.Scene {
             this.scene.start("OptionsScene");
         });
 
+        // Open the experimental campaign without changing the classic game.
+        const rebornButton = this.add.text(110, 510, "SURGE // REBORN", {
+            fontSize: "24px", fontStyle: "bold", color: "#bafff7",
+            backgroundColor: "#142b3c", padding: { x: 16, y: 12 }
+        }).setOrigin(0, 0.5).setInteractive({ useHandCursor: true });
+        rebornButton.on("pointerover", () => rebornButton.setColor("#ffffff"));
+        rebornButton.on("pointerout", () => rebornButton.setColor("#bafff7"));
+        rebornButton.on("pointerdown", () => {
+            window.location.assign("./reborn/index.html");
+        });
+        this.add.text(110, 550, "EXPERIMENTAL CAMPAIGN / ENDLESS", {
+            fontSize: "13px", color: "#a6c8d6"
+        });
+
         playButton.setInteractive({ useHandCursor: true });
 
         playButton.on("pointerover",()=>{
