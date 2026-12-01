@@ -1,6 +1,6 @@
 # SURGE
 
-> Experimental branch: [SURGE // REBORN](public/reborn/README.md) — a separate 12-wave roguelite campaign and endless survival mode. Build as usual, then choose **SURGE // REBORN** or visit `/reborn/index.html`.
+> Experimental branch: [SURGE // REBORN: CATACLYSM](public/reborn/README.md) — a separate 18-wave roguelite campaign with 15 defenders, 13 enemy types, six bosses and endless survival. Build as usual, then choose **SURGE // REBORN** or visit `/reborn/index.html`.
 
 ## Run the Game
 
