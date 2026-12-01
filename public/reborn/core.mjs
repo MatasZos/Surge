@@ -412,6 +412,14 @@ RELICS.push(
 );
 export const DISTRICTS=["SUBSTATION","NEON RUINS","FROZEN WASTES","FOUNDRY","VOID TERMINAL","MACHINE CITADEL"];
 export const CAMPAIGN_WAVES=18;
+export const BOSSES=[
+ {name:"OVERLORD / SENTINEL",color:"#ff667d",attack:"cannon"},
+ {name:"TEMPEST / STORM ENGINE",color:"#71caff",attack:"crossfire"},
+ {name:"FROST TYRANT",color:"#b5e7ff",attack:"freeze"},
+ {name:"INFERNO / SIEGE CORE",color:"#ff9a4c",attack:"bombard"},
+ {name:"NULL / VOID ARCHITECT",color:"#ce8bff",attack:"drain"},
+ {name:"OMEGA / MACHINE GOD",color:"#ff517b",attack:"annihilation"}
+];
 function rngFor(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 export function createRun({seed=Date.now(),difficulty="standard",endless=false}={}){
  const random=rngFor(seed), factor={story:.78,standard:1,veteran:1.3}[difficulty]??1;
@@ -435,7 +443,7 @@ export function createRun({seed=Date.now(),difficulty="standard",endless=false}=
   const d=ENEMIES[type],scale=(1+(s.wave-1)*.085)*factor*(elite?1.5:1);
   const hp=Math.round(d.hp*scale),e={id:++s.serial,type,row,x,y:row+.5,hp,max:hp,timer:d.rate,slow:0,stun:0,flash:0,reinforcement,elite,gone:false,phase:"walk",threshold:0,shield:false,laser:0,laserRow:0,burn:0,burnTick:0,armor:type==="shieldbot"?Math.round(hp*.55):0,skill:2.5};
   if(type==="hijacker"){const targets=s.units.filter(u=>u.hp>0);const t=targets[Math.floor(random()*targets.length)];if(!t){e.type="drone";e.max=e.hp=Math.round(ENEMIES.drone.hp*scale); }else{e.target=t.id;e.row=t.row;e.x=t.x;e.y=-.7;e.phase="descend";e.timer=0;}}
-  if(type==="titan"){e.x=9.25;e.y=2.5;s.boss=e;}
+  if(type==="titan"){e.x=9.25;e.y=2.5;e.variant=s.sector;e.special=7;e.telegraph=0;e.rows=[];s.boss=e;emit("bossArrival",{x:e.x,y:e.y,variant:e.variant});}
   s.enemies.push(e);s.total++;emit("spawn",{x:e.x,y:e.y,type:e.type});return e;
  }
  function hurt(e,amount){if(e.hp<=0||e.gone||e.shield)return;const before=e.hp;
@@ -499,6 +507,11 @@ export function createRun({seed=Date.now(),difficulty="standard",endless=false}=
   if(e.type==="titan"){
    if(e.shield&&!living().some(v=>v.reinforcement)){e.shield=false;emit("shieldBreak",{x:e.x,y:e.y});}
    if(e.shield)return;
+   if(e.telegraph>0){e.telegraph-=dt;if(e.telegraph<=0){const variant=e.variant??0;for(const u of s.units)if(e.rows.includes(u.row)){hurtUnit(u,(variant===5?170:variant===3?145:90)*factor);if(variant===2)u.timer+=3;}
+    if(variant===4)s.energy=Math.max(0,s.energy-80);
+    for(const row of e.rows)emit("laser",{row});
+    emit("bossSpecial",{variant,x:e.x,y:e.y});e.rows=[];e.special=9;}return;}
+   e.special-=dt;if(e.special<=0&&(e.variant??0)>0){const first=Math.floor(random()*5),v=e.variant;e.rows=v===5?[0,2,4]:v===1||v===3?[first,(first+2)%5]:[first];e.telegraph=v===5?2.3:1.9;emit("bossWarning",{variant:v,rows:[...e.rows]});return;}
    if(e.laser>0){e.laser-=dt;if(e.laser<=0){for(const u of s.units)if(u.row===e.laserRow)hurtUnit(u,110*factor);emit("laser",{row:e.laserRow});}return;}
    e.timer-=dt;if(e.timer<=0){e.timer=d.rate/(1+e.threshold*.25);if(e.threshold>0&&random()<.5){e.laser=1.6;e.laserRow=Math.floor(random()*5);emit("laserWarn",{row:e.laserRow});}else{const row=Math.floor(random()*5);s.shots.push({x:e.x-.35,y:row+.5,row,speed:4,damage:d.damage*factor,enemy:true,delay:0});emit("bossShot",{x:e.x,y:row+.5});}}return;
   }
