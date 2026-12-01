@@ -1,5 +1,7 @@
 # SURGE
 
+> Experimental branch: [SURGE // REBORN](public/reborn/README.md) — a separate 12-wave roguelite campaign and endless survival mode. Build as usual, then choose **SURGE // REBORN** or visit `/reborn/index.html`.
+
 ## Run the Game
 
 **In Celbridge**  
