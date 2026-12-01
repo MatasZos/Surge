@@ -39,6 +39,21 @@ function createScene(index,w,h){
             for(let yy=base-bh+10;yy<base;yy+=14)for(let xx=x+8;xx<x+bw-6;xx+=13)if(rnd()>.62){ctx.fillStyle=t.light+(layer===2?"88":"33");ctx.fillRect(xx,yy,4,3);}
         }
     }
+    // Each district gets its own landmark and foreground structure.
+    if(t.kind==="industrial"){
+        for(const x of [70,350,1050]){ctx.strokeStyle="#4a6878";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-25,215);ctx.lineTo(x,38);ctx.lineTo(x+25,215);ctx.moveTo(x-38,77);ctx.lineTo(x+38,77);ctx.moveTo(x-30,108);ctx.lineTo(x+30,108);ctx.stroke();}
+    }else if(t.kind==="neon"){
+        for(let i=0;i<5;i++){const x=90+i*240,y=50+(i%2)*45;ctx.fillStyle="#101324";ctx.fillRect(x,y,102,24);ctx.strokeStyle=i%2?"#7deaff":"#ff8bdf";ctx.strokeRect(x,y,102,24);ctx.font="bold 12px monospace";ctx.fillStyle=ctx.strokeStyle;ctx.fillText(["NO SIGNAL","SECTOR 02","EVACUATE","SURGE","SYSTEM OFF"][i],x+6,y+16);}
+    }else if(t.kind==="ice"){
+        for(let i=0;i<8;i++){const x=i*185;shape(ctx,[[x,280],[x+38,98+i%3*26],[x+65,187],[x+101,123],[x+150,280]],"#c0e3fa55");shape(ctx,[[x+38,98+i%3*26],[x+65,187],[x+150,280],[x+82,280]],"#638ca7aa");}
+    }else if(t.kind==="forge"){
+        for(let i=0;i<4;i++){const x=100+i*300;ctx.fillStyle="#141b25";ctx.fillRect(x,16,28,186);ctx.fillRect(x-35,40,98,15);ctx.fillStyle="#ff8e5555";ctx.fillRect(x+8,20,7,176);}
+        ctx.strokeStyle="#ff7b32";ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(0,h-34);ctx.bezierCurveTo(w*.3,h-90,w*.62,h-8,w,h-48);ctx.stroke();ctx.lineWidth=1;
+    }else if(t.kind==="void"){
+        ctx.save();ctx.translate(w*.76,105);ctx.rotate(-.25);for(let i=0;i<4;i++){ctx.strokeStyle=i%2?"#6a50bc":"#b998ff88";ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,0,105+i*19,28+i*8,0,0,Math.PI*2);ctx.stroke();}ctx.restore();
+    }else{
+        const x=w*.75;shape(ctx,[[x-135,260],[x-85,80],[x-30,110],[x,10],[x+30,110],[x+85,80],[x+135,260]],"#151e30");shape(ctx,[[x-18,34],[x,10],[x+18,34],[x+18,195],[x-18,195]],"#a74464");for(let i=0;i<5;i++){ctx.fillStyle="#ff708c88";ctx.fillRect(x-60+i*26,145,8,66);}
+    }
     const fog=ctx.createLinearGradient(0,180,0,h);fog.addColorStop(0,"#00000000");fog.addColorStop(.72,t.ground+"d9");fog.addColorStop(1,"#070b13");ctx.fillStyle=fog;ctx.fillRect(0,180,w,h-180);
     return canvas;
 }
